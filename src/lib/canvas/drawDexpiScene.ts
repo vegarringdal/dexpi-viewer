@@ -1,5 +1,6 @@
 import type { Canvas, CanvasKit, Font, Paint, Path } from "canvaskit-wasm";
 import { renderingState } from "../../state/rendering/rendering.state.ts";
+import { transformText } from "../dexpi/flattenScene.ts";
 import { baselineOffsetMm, layoutTextLines } from "../dexpi/textLayout.ts";
 import type {
   Fill,
@@ -9,6 +10,7 @@ import type {
   ScenePrimitive,
   Stroke,
   TextPrim,
+  UseTransform,
 } from "../dexpi/types.ts";
 import type { SceneFonts } from "./fonts.ts";
 import type { PaletteColor, ScenePalette } from "./scenePalette.ts";
@@ -438,6 +440,21 @@ function drawPrimitive(ctx: DrawContext, prim: ScenePrimitive): void {
   }
 }
 
+/** Enters a placement's local frame; the caller restores the canvas. */
+function enterUseFrame(canvas: Canvas, t: UseTransform): void {
+  canvas.save();
+  canvas.translate(t.position.x, t.position.y);
+  if (t.rotation !== 0) {
+    canvas.rotate(t.rotation, 0, 0);
+  }
+  canvas.scale(t.isMirrored ? -t.scaleX : t.scaleX, t.scaleY);
+}
+
+/**
+ * Draws one scene node. A symbol's geometry draws in the placement's frame;
+ * its text draws in sheet space, since that frame would mirror or upend the
+ * glyphs.
+ */
 function drawNode(ctx: DrawContext, scene: SceneGraph, node: SceneNode): void {
   if (node.kind === "prim") {
     drawPrimitive(ctx, node.prim);
@@ -451,19 +468,19 @@ function drawNode(ctx: DrawContext, scene: SceneGraph, node: SceneNode): void {
 
   const { canvas } = ctx;
   const t = node.transform;
-  canvas.save();
-  canvas.translate(t.position.x, t.position.y);
-  if (t.rotation !== 0) {
-    canvas.rotate(t.rotation, 0, 0);
-  }
-  canvas.scale(t.isMirrored ? -t.scaleX : t.scaleX, t.scaleY);
   const symbolScale = Math.max(Math.abs(t.scaleX) || 1, Math.abs(t.scaleY) || 1);
   const useCtx: DrawContext =
     symbolScale === 1 ? ctx : { ...ctx, strokeDivisor: ctx.strokeDivisor * symbolScale };
   for (const prim of shape.primitives) {
+    if (prim.kind === "text") {
+      drawPrimitive(ctx, transformText(t, prim));
+      continue;
+    }
+
+    enterUseFrame(canvas, t);
     drawPrimitive(useCtx, prim);
+    canvas.restore();
   }
-  canvas.restore();
 }
 
 // -----------------------------------------------------------------------------

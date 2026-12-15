@@ -1,3 +1,4 @@
+import { transformText } from "./flattenScene.ts";
 import { layoutTextLines } from "./textLayout.ts";
 import type { Point, SceneGraph, SceneNode, ScenePrimitive, UseTransform } from "./types.ts";
 
@@ -149,7 +150,11 @@ function hitsUse(
   const local = unrotate(p, transform.position, transform.rotation);
   const lp = { x: local.x / sx, y: local.y / sy };
   const localTol = tol / Math.max(Math.abs(sx), Math.abs(sy), 1e-9);
-  return shape.primitives.some((prim) => hitsPrimitive(prim, lp, localTol));
+  return shape.primitives.some((prim) =>
+    prim.kind === "text"
+      ? hitsPrimitive(transformText(transform, prim), p, tol)
+      : hitsPrimitive(prim, lp, localTol),
+  );
 }
 
 /**

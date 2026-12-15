@@ -253,16 +253,34 @@ explicit template treats it as a failed fragment.
 **Placement:**
 
 - The anchor follows the placement's **true** transform (mirror → rotate →
-  translate, the same `transformPoint` the artwork uses); only glyph
-  **orientation** is normalized to the readable half-plane (90→270, 180→0).
-  Mirroring flips the anchor, never the glyphs.
+  translate, the same `transformPoint` the artwork uses); glyph orientation
+  and alignment follow the symbol-text rule below.
 - Template position and size are **sheet units**: placement scale applies
   to symbol geometry only (verified on official sheets — ND0044 at scale 4
   draws its 3.3 mm tag unscaled at the unscaled offset).
 - **Sheet-space families** opt out of rotation entirely: PropertyBreak and
-  OffPageConnector represented types (`typeNames.ts`).
+  OffPageConnector represented types (`typeNames.ts`). Mirroring still
+  applies (anchor and Left/Right swap).
 - Scored against the official renderings by `profileLabelsOfficial.test.ts`
   (every label matched by string across all 15 DISC_EXAMPLE-14 sheets).
+
+### Symbol text under rotation and mirroring (`transformText`)
+
+One rule (flattenScene.ts) for text in symbol artwork and for profile
+labels, shared by canvas, SVG, PDF and hit-test — Transfer Requirements
+Annex B. Authored diagram labels are never touched.
+
+- Glyphs are never mirrored and read left-to-right or bottom-to-top. The
+  **final** angle (placement + the text's own) decides: 90° up to but not
+  including 270° turns over by 180°.
+- Turned over → Top↔Bottom swaps. Left↔Right swaps when the text is either
+  mirrored or turned over, but not both. The text thus fills the same area
+  of the symbol as in the template.
+- **Deviation:** Annex B's table says Left/Right is unchanged at 90°/180°,
+  which contradicts its own "grows away from the symbol"; we follow the
+  latter (director's decision).
+- Symbol text draws in sheet space, outside the placement's matrix. Uneven
+  scales size it by the smaller factor, undistorted.
 
 ## Signal lines (`signalLines.ts`)
 

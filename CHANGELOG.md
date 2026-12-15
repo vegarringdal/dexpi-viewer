@@ -4,6 +4,38 @@ Newest first. Each heading is the date and the package.json version the
 work came *after*; the release that follows ships it. Format rules are in
 CLAUDE.md.
 
+- **2026.12.15** (>0.1.39):
+  - **Symbol text stays readable when rotated or mirrored** — director's
+    screenshot: the INSTR/PIPING break (ND0274, profile 0.6.7) drew its
+    words flipped in UPP-AIL-P-XB-24010-01.
+    - New `transformText` (flattenScene.ts) implements Transfer Requirements
+      Annex B for both symbol artwork text and profile labels: the anchor
+      follows the symbol, glyphs are never mirrored and read left-to-right or
+      bottom-to-top, and Top/Bottom and Left/Right swap so the text keeps
+      growing away from the symbol. Used by the canvas (`drawNode`), SVG
+      (`emitUse`), PDF (`transformPrimitive`), hit-test and
+      `placeLabelText`. Authored labels are unchanged.
+    - Root cause: artwork text was drawn inside the symbol's mirrored and
+      rotated matrix. The PDF did not mirror glyphs but could draw them upside
+      down. Profile labels were turned readable without swapping alignment.
+    - Readability is now judged on the final angle, not the placement's
+      alone, as the official sheets draw ND0198 (180° + 90° → 270°). The
+      turn-over range is 90° up to 270° (was 45°–225°), so a label at e.g. 60°
+      no longer turns upside down.
+    - Unevenly scaled symbols size artwork text by the smaller factor: the
+      canvas and SVG used to stretch it, the PDF used the larger factor.
+    - Decision: Annex B's table says Left/Right is unchanged at 90°/180°,
+      which would run ND0045's label back across its symbol and contradicts
+      the table's own "grows away from the symbol". Director agreed to follow
+      the latter.
+    - Verification: new placedText.test.ts (all eight rotation/mirror cases,
+      same-area check, ND0274 via flattening, SVG and hit-test); the official
+      DISC_EXAMPLE-14 label comparison still passes; all seven ND0274
+      placements in the sample checked in a canvas rendering.
+    - Known gap: no sample or official sheet checked shows a left- or
+      right-aligned profile label at 90°/180°. The table contradiction is in
+      OPEN_ITEMS.md, replacing the "rule B" item.
+
 - **2026.11.19** (>0.1.39):
   - **Changelog format: detailed entries** — director: the dated entries
     that used to live in DESIGN.md were more useful than one-line

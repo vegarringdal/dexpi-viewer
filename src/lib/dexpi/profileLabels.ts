@@ -1,5 +1,5 @@
 import type { ProfileInstanceData, ProfileLabelTemplate } from "./discProfile.ts";
-import { transformPrimitive } from "./flattenScene.ts";
+import { transformText } from "./flattenScene.ts";
 import { normalizeLabelTemplateText } from "./labelExpression.ts";
 import { isRenderableLabelValue } from "./labelPolicy.ts";
 import { formatForRepresentation, type LookupIndex, lookupDisplayAttribute } from "./resolveTemplates.ts";
@@ -186,17 +186,6 @@ function ownValueText(el: Element, attributeName: string): string {
 const NO_INSTANCES: ReadonlyMap<string, ProfileInstanceData> = new Map();
 
 /**
- * Flips a placement rotation into the readable half-plane for label GLYPHS:
- * 90 and 180 flip by 180° (top-to-bottom / upside-down text never appears
- * in the official renderings), 0 and 270 stay. This governs orientation
- * only — a label's anchor follows the placement's true rotation.
- */
-function normalizeLabelRotation(rotation: number): number {
-  const r = ((rotation % 360) + 360) % 360;
-  return r > 45 && r <= 225 ? (r + 180) % 360 : r;
-}
-
-/**
  * A placeholder can name a ReferenceProperty instead of a Data property —
  * e.g. <TypeCode> on the MCC/SIS function boxes and actuator circles: the
  * object carries `References property="DiscProfile/TypeCode"` to a
@@ -295,20 +284,17 @@ function unscaled(transform: UseTransform, rotation: number): UseTransform {
 }
 
 /**
- * One template text in world space: ANCHORED with `anchorRotation` (the
- * placement's own rotation, so the label sits on the geometry it annotates)
- * but DRAWN at `glyphRotation` (normalized, so it never reads upside-down).
- * Both paths go through `transformPrimitive`, keeping mirroring in one
- * place — only the two angles differ.
+ * One template text in world space. `rotation` is the placement's own, or 0
+ * for the sheet-space families; transformText applies the readable
+ * orientation and the alignment swaps.
  */
 function placeLabelText(
   transform: UseTransform,
-  anchorRotation: number,
-  glyphRotation: number,
+  rotation: number,
   template: ProfileLabelTemplate,
   value: string,
 ): ScenePrimitive {
-  const local: ScenePrimitive = {
+  return transformText(unscaled(transform, rotation), {
     kind: "text",
     value,
     position: { x: template.position.x, y: template.position.y },
@@ -318,12 +304,7 @@ function placeLabelText(
     font: template.font,
     hAlign: template.hAlign,
     vAlign: template.vAlign,
-  };
-  const anchored = transformPrimitive(unscaled(transform, anchorRotation), local);
-  const oriented = transformPrimitive(unscaled(transform, glyphRotation), local);
-  return anchored.kind === "text" && oriented.kind === "text"
-    ? { ...anchored, rotation: oriented.rotation }
-    : anchored;
+  });
 }
 
 /**
@@ -355,16 +336,15 @@ export function buildProfileLabelOverlays(
     // transform the symbol's own artwork gets — so a rotated symbol's label
     // stays on the geometry it annotates (ND0049 at 270° in
     // DISC_EXAMPLE-14-01..04 draws its type code INSIDE the circle, at the
-    // rotated 10.5-unit offset). Only the GLYPH orientation is normalized.
-    // Sheet-space families opt out of both: PropertyBreak and
+    // rotated 10.5-unit offset). transformText keeps the glyphs readable.
+    // Sheet-space families opt out of rotation: PropertyBreak and
     // OffPageConnector text blocks stay unrotated at the template offsets
     // (the 180°-rotated off-page connectors' "TO TEST P&ID…" and the
     // 270°-rotated breaks' values render horizontal in the official SVGs).
     // All three behaviours are pinned by profileLabelsOfficial.test.ts.
     const representedType = index.byId.get(entry.objectId)?.getAttribute("type") ?? "";
     const isSheetSpaceLabel = isPropertyBreakType(representedType) || isOffPageConnectorType(representedType);
-    const anchorRotation = isSheetSpaceLabel ? 0 : entry.transform.rotation;
-    const glyphRotation = isSheetSpaceLabel ? 0 : normalizeLabelRotation(entry.transform.rotation);
+    const rotation = isSheetSpaceLabel ? 0 : entry.transform.rotation;
     const roleCounters = new Map<string, number>();
     for (const template of entry.templates) {
       if (isLabelTemplateCovered(template.text, explicitInfo)) {
@@ -377,7 +357,7 @@ export function buildProfileLabelOverlays(
       }
 
       const lines = value.split(/\r?\n/).filter((line) => line.trim().length > 0);
-      const prim = placeLabelText(entry.transform, anchorRotation, glyphRotation, template, lines.join("\n"));
+      const prim = placeLabelText(entry.transform, rotation, template, lines.join("\n"));
       nodes.push({ kind: "prim", prim, objectId: entry.objectId, role: "label" });
     }
   }

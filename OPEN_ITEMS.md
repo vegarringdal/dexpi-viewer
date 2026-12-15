@@ -54,8 +54,10 @@ Stability bugs come first; start the multi-diagram work only after them.
 - **Equipment boxes ND0300–ND0310** (0.6.6+) resolve placeholders by 2-hop
   search, which cannot tell a heat exchanger's cooling chamber from its
   heating chamber. Needs a 0.6.6+ sample drawing.
-- **Requirements rev 6.2 §7.5 "rule B"** label alignment under
-  rotation/mirroring — the note it cites is not in the pack.
+- **Annex B label table (Transfer Requirements rev 6.3)** says Left/Right is
+  unchanged at 90°/180°, contradicting its own "text always grows away from
+  the symbol". The viewer follows the latter. To report to DISCDEXPI; revisit
+  if they confirm the table as printed.
 - **`/Border` title block** is not drawn: no published catalogue ships its
   geometry (the exporting tool draws it). Spec/profile gap.
 - **Profile `LineStroke` overrides are untested on real data** — no bundled
