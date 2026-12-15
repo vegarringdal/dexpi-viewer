@@ -7,6 +7,21 @@ CHANGELOG.md); move a decision that came out of it into DESIGN.md.
 
 Stability bugs come first; start the multi-diagram work only after them.
 
+- **Wrong alarm value shown (bug)** — DISC_EXAMPLE-17-14 stores "LL=" with
+  no value; the viewer shows "LL=3450 mm", the HH alarm's value. The
+  fragment names its object, but `lookupAttribute` goes on to related
+  objects: LL function → its instrument → the HH function. Pinned by an
+  `it.fails` test.
+- **Instrument loses its tag when only its alarms are authored (bug)** — on
+  the same sheet, authored HH/LL labels suppress every profile label of the
+  instrument (D-20, LST, 0008, …), which the official SVG draws. The
+  "any authored text covers it" rule needs narrowing (director's decision).
+- **Empty "SP = " labels (bug)** — with profile 0.6.7, every instrument
+  without a SetPoint draws a bare "SP = " (198 on DISC_EXAMPLE-17). The
+  cleanest official sheets (13, 14) draw nothing.
+- **Mirrored off-page connector labels (bug)** — 1.75–2.25 mm off on
+  DISC_EXAMPLE-17: the official SVGs keep them at the unmirrored template
+  offset, as they do for rotation. Pinned by an `it.fails` test.
 - **Open multiple diagrams, with the minimap showing all of them** — needs
   a short design before work starts, because the app assumes one loaded
   document throughout. Known touch points:

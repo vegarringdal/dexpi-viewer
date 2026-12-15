@@ -553,12 +553,18 @@ and ink tint (SrcIn). Under the drawing, the paper rect is skipped.
 ## Testing
 
 - Fixtures: `refrences/reference_pid.xml` (C01, richest DEXPI 2.0 file),
-  the 15 DISC_EXAMPLE-14 sheets with their official SVGs, and the bundled
+  the 15 DISC_EXAMPLE-14 sheets (profile 0.6.3) and 16 DISC_EXAMPLE-17
+  sheets (0.6.7) with their official SVGs, and the bundled
   profile catalogues. Official-data tests memoize parses — the catalogues
   are large enough to trip vitest's timeout under parallel load.
 - Regressions are scored against official renderings where they exist
   (label placement, signal glyphs, TypeCode badges, plant-context codes),
-  not against whatever the code currently prints.
+  not against whatever the code currently prints. `discExample17.test.ts`
+  compares label position, angle and horizontal anchor; text only one side
+  draws is skipped, because some of those SVGs omit labels or print raw
+  template code.
+- A confirmed but unfixed bug is an `it.fails` test plus an OPEN_ITEMS.md
+  entry; fixing it turns the test red until `.fails` is removed.
 - `tsconfig.test.json` sets `"exclude": []` because an inherited `exclude`
   isn't cancelled by `include` — without it test files go unchecked.
 - Vitest inlines `@tredespace/ui` (its ESM has extensionless imports).
@@ -577,7 +583,7 @@ and ink tint (SrcIn). Under the drawing, the paper rect is skipped.
 | `refrences/examples/` | DEXPI 2.0 (Tennessee Eastman) and Proteus 1.3 examples |
 | `refrences/DEXPIViewer/` | Prior-art viewer (JS + SVG) |
 | `refrences/discdexpi-disc-profile/` | DISC Profile 0.4/0.5 spec + schema |
-| `refrences/discdexpi-2026pack/` | DISC Profile 0.6.x: current release XML, upstream zips, change reports, transfer requirements, `Blueprint/DISC_EXAMPLE-14/` sheets with official SVGs. HTML extractions are not committed — unzip on demand |
+| `refrences/discdexpi-2026pack/` | DISC Profile 0.6.x: current release XML, upstream zips, change reports, transfer requirements, `Blueprint/DISC_EXAMPLE-14/` and `DISC_EXAMPLE-17/` sheets with official SVGs. HTML extractions are not committed — unzip on demand |
 | `external/tredespace-ui-*.tgz`, `external/treDeSpaceUI.md` | UI library and its usage guide |
 
 ## Decisions log

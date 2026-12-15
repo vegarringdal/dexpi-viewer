@@ -35,6 +35,24 @@ CLAUDE.md.
     - Known gap: no sample or official sheet checked shows a left- or
       right-aligned profile label at 90°/180°. The table contradiction is in
       OPEN_ITEMS.md, replacing the "rule B" item.
+  - **DISC_EXAMPLE-17 sample sheets added as test data** — director's ask,
+    after DISCDEXPI published them (pack commit d5a3e256).
+    - 16 sheets made for profile 0.6.7, with official SVGs and lists of
+      changed persistent identifiers, in
+      `refrences/discdexpi-2026pack/Blueprint/`; README_DiscProfile_Version.md
+      updated from the same commit. Test data only: the app's bundled example
+      is unchanged.
+    - New discExample17.test.ts: every sheet parses without errors and with
+      all profile symbols resolved, and at least 2,000 labels match the SVGs
+      in position (1.5 mm), angle and horizontal anchor. SVG reading moved to
+      officialSvg.testutil.ts, shared with profileLabelsOfficial.test.ts and
+      excluded from the app build.
+    - Found, not yet fixed (OPEN_ITEMS.md): an LL alarm showing the HH value,
+      an instrument losing its tag, empty "SP = " labels, and mirrored
+      off-page connector labels 1.75–2.25 mm off. The first and last are
+      pinned as `it.fails` tests.
+    - Known gap: the set has no profile label that settles Annex B's
+      Left/Right question at 90°/180°. The `*.IDs.txt` lists are not used yet.
 
 - **2026.11.19** (>0.1.39):
   - **Changelog format: detailed entries** — director: the dated entries
