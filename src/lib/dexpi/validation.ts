@@ -2,7 +2,12 @@ import { isFlowReferenceProperty } from "./connectivity.ts";
 import type { DiscProfile } from "./discProfile.ts";
 import { validateAgainstModel } from "./modelValidation.ts";
 import { checkProfileClasses } from "./profileClassValidation.ts";
-import { detectDeclaredProfile, PRE_STAMP_VERSION } from "./profileVersion.ts";
+import {
+  detectDeclaredProfile,
+  isBundledProfileVersion,
+  PRE_STAMP_VERSION,
+  RIBBON_PROFILE_VERSIONS,
+} from "./profileVersion.ts";
 import { buildLookupIndex, lookupAttribute } from "./resolveTemplates.ts";
 import {
   componentObjects,
@@ -651,6 +656,19 @@ function checkTemplateAttributeReferences(root: Element, issues: ValidationIssue
   }
 }
 
+/** How to load `version`: not every bundled release has a ribbon button. */
+function describeProfileFix(version: string): string {
+  if (RIBBON_PROFILE_VERSIONS.some((v) => v === version)) {
+    return `Load the DiscProfile ${version} catalogue (ribbon → Profile), or enable Settings → Profile → "Auto-load the declared profile".`;
+  }
+
+  if (isBundledProfileVersion(version)) {
+    return `DiscProfile ${version} is bundled but has no ribbon button: enable Settings → Profile → "Auto-load the declared profile", then press ribbon → Profile → Auto.`;
+  }
+
+  return `DiscProfile ${version} is not bundled: load its DiscProfile.xml with ribbon → Profile → Custom profile.`;
+}
+
 /**
  * META-003 — the loaded catalogue must be the one the document imports.
  * A document authored against DiscProfile 0.6.4 and drawn with 0.6.3 (or the
@@ -675,7 +693,7 @@ function checkProfileVersion(root: Element, profile: DiscProfile | null, issues:
     severity: "warning",
     message: `This document imports DiscProfile ${declared.version}, but the loaded catalogue is ${loaded}. Symbols, label fields and classes the two releases do not share will not resolve.`,
     objectId: null,
-    suggestion: `Load the DiscProfile ${declared.version} catalogue (ribbon → Profile), or enable Settings → Profile → "Auto-load the declared profile".`,
+    suggestion: describeProfileFix(declared.version),
   });
 }
 

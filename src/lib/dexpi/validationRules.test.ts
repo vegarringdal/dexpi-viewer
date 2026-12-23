@@ -220,6 +220,17 @@ describe("profile version mismatch (META-003)", () => {
     expect(mismatch[0]?.message).toContain("catalogue is 0.6.3");
   });
 
+  it("suggests a way to load the declared version that the ribbon really offers", () => {
+    const suggestionFor = (version: string) =>
+      validateDocument(
+        rootOf(DOCUMENT_0_6_4.replace("DiscProfile/0.6.4", `DiscProfile/${version}`)),
+        profileOfVersion("0.6.6"),
+      ).find((i) => i.ruleId === "META-003")?.suggestion;
+    expect(suggestionFor("0.6.8")).toContain("Load the DiscProfile 0.6.8 catalogue");
+    expect(suggestionFor("0.6.4")).toContain("no ribbon button");
+    expect(suggestionFor("0.7.0")).toContain("Custom profile");
+  });
+
   it("stays quiet when the versions agree", () => {
     const issues = validateDocument(rootOf(DOCUMENT_0_6_4), profileOfVersion("0.6.4"));
     expect(rulesOf(issues).has("META-003")).toBe(false);

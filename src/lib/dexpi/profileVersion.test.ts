@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   BUNDLED_PROFILE_VERSIONS,
@@ -48,6 +50,7 @@ function parse(xml: string): Element {
 
 describe("bundled catalogue registry", () => {
   it("knows the versions it ships and how to reach them", () => {
+    expect(isBundledProfileVersion("0.6.8")).toBe(true);
     expect(isBundledProfileVersion("0.6.7")).toBe(true);
     expect(isBundledProfileVersion("0.6.6")).toBe(true);
     expect(isBundledProfileVersion("0.6.4")).toBe(true);
@@ -58,13 +61,19 @@ describe("bundled catalogue registry", () => {
     expect(bundledProfileName("0.6.3")).toBe("DiscProfile 0.6.3");
   });
 
-  it("orders the bundled releases newest first and makes 0.6.7 the latest", () => {
-    expect(BUNDLED_PROFILE_VERSIONS).toEqual(["0.6.7", "0.6.6", "0.6.4", "0.6.3"]);
-    expect(LATEST_BUNDLED_PROFILE).toBe("0.6.7");
+  it("orders the bundled releases newest first and makes 0.6.8 the latest", () => {
+    expect(BUNDLED_PROFILE_VERSIONS).toEqual(["0.6.8", "0.6.7", "0.6.6", "0.6.4", "0.6.3"]);
+    expect(LATEST_BUNDLED_PROFILE).toBe("0.6.8");
   });
 
-  it("offers every bundled version but 0.6.3 as a ribbon button, latest first", () => {
-    expect(RIBBON_PROFILE_VERSIONS).toEqual(["0.6.7", "0.6.6", "0.6.4"]);
+  it("ships a catalogue file for every bundled version", () => {
+    for (const version of BUNDLED_PROFILE_VERSIONS) {
+      expect(existsSync(join(__dirname, "../../../public", bundledProfileUrl(version)))).toBe(true);
+    }
+  });
+
+  it("offers the three newest versions as ribbon buttons, latest first", () => {
+    expect(RIBBON_PROFILE_VERSIONS).toEqual(["0.6.8", "0.6.7", "0.6.6"]);
     expect(RIBBON_PROFILE_VERSIONS[0]).toBe(LATEST_BUNDLED_PROFILE);
   });
 });
@@ -129,6 +138,7 @@ describe("detectProfileImportPrefix", () => {
 describe("detectDeclaredProfileFromText", () => {
   it("matches the parsed reading on every prologue shape", () => {
     const sources = [
+      "http://www.to.define/DiscProfile/0.6.8",
       "http://www.to.define/DiscProfile/0.6.7",
       "http://www.to.define/DiscProfile/0.6.6",
       "http://www.to.define/DiscProfile/0.6.4",

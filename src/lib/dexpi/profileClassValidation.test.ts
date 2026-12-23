@@ -49,6 +49,12 @@ describe("profile classes against the selected catalogue (MDL-010)", () => {
     expect(issues[0]?.message).toContain("DiscProfile 0.6.7");
   });
 
+  it("accepts FirewaterMonitor against 0.6.8 and flags it against 0.6.7, which lacks it", () => {
+    const doc = documentWith("DiscProfile", ["InformationModel.FirewaterMonitor"]);
+    expect(checkProfileClasses(doc, loadBundledProfile("0.6.8"))).toEqual([]);
+    expect(checkProfileClasses(doc, v7)).toHaveLength(1);
+  });
+
   it("follows the document's own import prefix", () => {
     expect(checkProfileClasses(documentWith("Disc", [TIE_IN]), v7)).toHaveLength(1);
     expect(checkProfileClasses(documentWith("Disc", [GATE_VALVE]), v7)).toEqual([]);

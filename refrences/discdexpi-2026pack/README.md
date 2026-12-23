@@ -10,14 +10,13 @@ This GitHub repository contains the document delivery for the **DISC DEXPI 2026 
 The repository contents are as follows:
 - **Main**: 
 	- *DISC DEXPI Pilot Transfer Requirements.docx*: Information modelling requirements [[Link]](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2FToniaPedersen%2FDISCDEXPI_2026Pack%2Frefs%2Fheads%2Fmain%2FDISC%2520DEXPI%2520Pilot%2520Transfer%2520Requirements.docx&wdOrigin=BROWSELINK)
-	- *FinalReport_DEXPI.docx*: Final report for the DISC DEXPI 2026 Project [[Link]](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2FToniaPedersen%2FDISCDEXPI_2026Pack%2Frefs%2Fheads%2Fmain%2FFinalReport_DEXPI.docx&wdOrigin=BROWSELINK)
 		
 - **pnb Toolbox**:
 	Use the password protected links to pnb hidrive download areas (links below) to access the Verificator tools for DISC DEXPI 2.0 files (profile version 0.6.x)
 
 	Please contact me for the password : tonia.pedersen@draga.no
-	- *pnb Toolbox Command Line 2.0.0 beta 1 for DEXPI 2.0 - DISC (profile version 0.6 from June 2026).zip* : command line tool for DISC DEXPI Verification [[Link]](https://my.hidrive.com/share/if7eqq-rq6#$/pnb%20Toolbox%20for%20DEXPI%202.0%20-%20DISC%20%28%22Verificator%22%29/pnb%20Toolbox%20Command%20Line%202.0.0%20beta%201%20for%20DEXPI%202.0%20-%20DISC%20%28profile%20version%200.6%20from%20June%202026%29)
-	- *pnb Toolbox GUI 2.0.0 beta 1 for DEXPI 2.0 - DISC (profile version 0.6 from June 2026).zip* : verification and viewing tool for DISC DEXPI files [[Link]](https://my.hidrive.com/share/if7eqq-rq6#$/pnb%20Toolbox%20for%20DEXPI%202.0%20-%20DISC%20%28%22Verificator%22%29/pnb%20Toolbox%20GUI%202.0.0%20beta%201%20for%20DEXPI%202.0%20-%20DISC%20%28profile%20version%200.6%20from%20June%202026%29)
+	- *pnb Toolbox Command Line 2.0.0 beta 1 for DEXPI 2.0 - DISC (profile version 0.6 from June 2026).zip* : command line tool for DISC DEXPI Verification [[Link]](https://my.hidrive.com/share/if7eqq-rq6#$/pnb%20Toolbox%20for%20DEXPI%202.0%20-%20DISC%20%28%22Verificator%22%29)
+	- *pnb Toolbox GUI 2.0.0 beta 1 for DEXPI 2.0 - DISC (profile version 0.6 from June 2026).zip* : verification and viewing tool for DISC DEXPI files [[Link]](https://my.hidrive.com/share/if7eqq-rq6#$/pnb%20Toolbox%20for%20DEXPI%202.0%20-%20DISC%20%28%22Verificator%22%29)
 	
 - **Profile**:
 	- *DEXPI_XML_Schema.xsd* : schema file for DEXPI 2.0 serialization

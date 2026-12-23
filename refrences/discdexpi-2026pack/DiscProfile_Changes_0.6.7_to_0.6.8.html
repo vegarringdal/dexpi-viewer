@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DiscProfile changes 0.6.7 to 0.6.8</title>
+  <style>
+    body { margin: 0; color: #171717; background: #ffffff; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.7; }
+    main { max-width: 960px; margin: 0 auto; padding: 48px 24px; }
+    h1, h2, h3, h4, h5, h6 { line-height: 1.25; margin: 1.4em 0 0.6em; }
+    h1 { font-size: 2.25rem; margin-top: 0; }
+    .tbl { width: 100%; overflow-x: auto; margin: 1.5rem 0; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #d4d4d4; padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
+    th { background: #f5f5f5; }
+    tr:nth-child(even) td { background: #fafafa; }
+    pre { overflow-x: auto; background: #171717; color: #f5f5f5; padding: 1rem; border-radius: 0.5rem; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+    :not(pre) > code { background: #f5f5f5; color: #171717; padding: 0.15rem 0.35rem; border-radius: 0.25rem; font-size: 0.9em; word-break: break-word; }
+    blockquote { border-left: 4px solid #d4d4d4; margin-left: 0; padding-left: 1rem; color: #525252; }
+    a { color: #1d4ed8; }
+    img { max-width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+  <main>
+<h1 id="discprofile-model-comparison-report">DiscProfile Model Comparison Report</h1>
+<h3 id="class-modelling-and-symbol-library-version-067-version-068">Class Modelling and Symbol Library: Version 0.6.7 → Version 0.6.8</h3>
+<p><strong>Prepared:</strong> 21 December 2026<br />
+<strong>Prepared for:</strong> Users of the DiscProfile DEXPI extension model</p>
+<h2 id="1-purpose-and-scope">1. Purpose and Scope</h2>
+<p>This report documents all differences between the version 0.6.7 and version 0.6.8 releases of the DiscProfile DEXPI extension model — the information model that defines equipment classes, attributes, and graphical symbols used across the DiscProfile profile.</p>
+<p>Files compared:</p>
+<ul>
+<li>DiscProfile.xml (v0.6.7 → v0.6.8)</li>
+<li>Plant.xml (as delivered with v0.6.7 → as delivered with v0.6.8)</li>
+</ul>
+<p><code>Plant.xml</code> — the DEXPI 2.0.0 Plant model — is byte-identical in the two releases.</p>
+<p><code>Profile.xml</code> (the metamodel with the validation rules), <code>DiscProfile_FL0.xml</code> and <code>DiscProfile_FL10.xml</code> are not covered by this comparison.</p>
+<p>The DiscProfile.xml review covers the class model (new, removed and modified classes and attributes), the type-code packages, the usage constraint (profile scope) and the symbol library (graphical objects, label templates and their linkage to classes). Line endings (CRLF or LF) are ignored. There are no other cosmetic differences between the two files: every changed line is accounted for in this report.</p>
+<p>The comparison was produced by a line-by-line diff of the two model files, and by structurally parsing both files and comparing their class definitions, data properties, enumerations, type codes, constraint objects and symbol catalogue entries.</p>
+<h2 id="2-summary-of-changes">2. Summary of Changes</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Model Element</th>
+<th>v0.6.7</th>
+<th>v0.6.8</th>
+<th>Net Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Concrete Classes</td>
+<td>192</td>
+<td>195</td>
+<td>+3 (3 added)</td>
+</tr>
+<tr>
+<td>Abstract Classes</td>
+<td>4</td>
+<td>4</td>
+<td>No change</td>
+</tr>
+<tr>
+<td>Class Extensions</td>
+<td>30</td>
+<td>31</td>
+<td>+1 (1 added, 1 modified)</td>
+</tr>
+<tr>
+<td>Data Properties on extensions</td>
+<td>141</td>
+<td>143</td>
+<td>+2 (3 added, 1 removed)</td>
+</tr>
+<tr>
+<td>Enumerations</td>
+<td>3</td>
+<td>3</td>
+<td>No change</td>
+</tr>
+<tr>
+<td>Type-code packages</td>
+<td>5</td>
+<td>5</td>
+<td>No change (32 codes)</td>
+</tr>
+<tr>
+<td>Symbols (graphical)</td>
+<td>354</td>
+<td>360</td>
+<td>+6</td>
+</tr>
+<tr>
+<td>Symbol variants</td>
+<td>401</td>
+<td>407</td>
+<td>+6</td>
+</tr>
+<tr>
+<td>Label templates</td>
+<td>476</td>
+<td>481</td>
+<td>+5</td>
+</tr>
+<tr>
+<td>Symbols modified</td>
+<td>—</td>
+<td>3</td>
+<td>ND0045, ND0135, ND0316</td>
+</tr>
+<tr>
+<td>Allowed classes (UsageConstraint)</td>
+<td>293</td>
+<td>296</td>
+<td>+3 / −0</td>
+</tr>
+<tr>
+<td>Allowed properties (UsageConstraint)</td>
+<td>328</td>
+<td>330</td>
+<td>+3 / −1</td>
+</tr>
+</tbody>
+</table></div>
+<p>This is a small release, but it is <strong>not purely additive</strong>. The reference <code>PipingNetworkSegmentExtension.PlantArea</code>, which was introduced in 0.6.7, has been removed. The area code is now a text attribute on the segment, <code>AreaCodeRepresentation</code>, and label symbol ND0316 has been changed to show it.</p>
+<p><em>Counts are taken directly from the two files. Data properties include all <code>DataProperty</code>/<code>ReferenceProperty</code>/<code>CompositionProperty</code> elements on class extensions. The 0.6.7 counts agree with the 0.6.6 → 0.6.7 report.</em></p>
+<h3 id="21-version-stamping">2.1 Version Stamping</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>v0.6.7</th>
+<th>v0.6.8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Model/@uri</code> (DiscProfile)</td>
+<td><code>http://www.to.define/DiscProfile/0.6.7</code></td>
+<td><code>http://www.to.define/DiscProfile/0.6.8</code></td>
+</tr>
+<tr>
+<td><code>Profile</code> import source</td>
+<td><code>http://www.dexpi.org/specification/Temp/Profile/0.6.7</code></td>
+<td><code>http://www.dexpi.org/specification/Temp/Profile/0.6.8</code></td>
+</tr>
+<tr>
+<td><code>MetaData/version</code> (DiscProfile)</td>
+<td><code>0.6.7</code></td>
+<td><code>0.6.8</code></td>
+</tr>
+<tr>
+<td><code>Core</code> / <code>MetaData</code> / <code>Plant</code> imports</td>
+<td>DEXPI 2.0.0</td>
+<td>DEXPI 2.0.0 (unchanged)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tooling that matches on the exact model URI or <code>Profile</code> import URI must be updated.</p>
+<h2 id="3-class-model-changes">3. Class Model Changes</h2>
+<h3 id="31-new-concrete-classes">3.1 New Concrete Classes</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Class Name</th>
+<th>Superclass</th>
+<th>RDL Label</th>
+<th>RDL URI</th>
+<th>Symbol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FirewaterMonitor</td>
+<td><code>Plant/Piping.PipingComponent</code></td>
+<td>FIREWATER MONITOR</td>
+<td><code>http://data.posccaesar.org/rdl/RDS485549</code></td>
+<td>ND0322</td>
+</tr>
+<tr>
+<td>FirewaterMonitorWithFoam</td>
+<td><code>Plant/Piping.PipingComponent</code></td>
+<td>FIREWATER MONITOR WITH FOAM</td>
+<td><code>http://noaka.org/rdl/FirewaterMonitorWithFoam</code></td>
+<td>ND0323</td>
+</tr>
+<tr>
+<td>PipeSlopeRatioBreak</td>
+<td><code>/InformationModel.LogicalBreak</code></td>
+<td>PIPE SLOPE RATIO BREAK</td>
+<td><code>http://noaka.org/rdl/PipeSlopeRatioBreak</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>None of the new classes has attributes of its own. The two firewater monitors are PipingComponents, so the attributes of <code>PipingComponentExtension</code> (such as <code>ObjectDisplayName</code>, <code>TagType</code> and <code>Sequence</code>) apply to them.</li>
+<li><code>PipeSlopeRatioBreak</code> is the eighth LogicalBreak subclass, next to AreaBreak, HeatTracingBreak, InsulationBreak, LineIdBreak, NominalDiameterBreak, PipingClassBreak and ScopeBreak. The slope ratio itself is the existing attribute <code>PipingNetworkSegmentExtension.PipeSlopeRatio</code>, which the new label symbol ND0325 shows (§4.1.2).</li>
+</ul>
+<p>No concrete or abstract classes were removed or modified.</p>
+<h3 id="32-class-extensions-and-attributes">3.2 Class Extensions and Attributes</h3>
+<p><strong>New class extension</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Class Extension</th>
+<th>Extends</th>
+<th>Attributes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FlangeExtension</td>
+<td><code>Plant/Piping.Flange</code></td>
+<td>NominalDiameterRepresentation</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>New attributes (3)</strong>. All are optional (<code>lower="0" upper="1"</code>).</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Class Extension</th>
+<th>Attribute</th>
+<th>Data Type</th>
+<th>Description</th>
+<th>RDL URI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FlangeExtension</td>
+<td>NominalDiameterRepresentation</td>
+<td>Undefined | String</td>
+<td>Nominal diameter for the flange</td>
+<td><code>http://sandbox.dexpi.org/rdl/NominalDiameterRepresentationAssignmentClass</code></td>
+</tr>
+<tr>
+<td>PipingNetworkSegmentExtension</td>
+<td>AreaCodeRepresentation</td>
+<td>Undefined | String</td>
+<td>Area code for piping segment</td>
+<td><code>http://noaka.org/rdl/AreaCodeRepresentationAssignmentClass</code></td>
+</tr>
+<tr>
+<td>PipingNetworkSegmentExtension</td>
+<td>RemovableSpoolRepresentation</td>
+<td>Undefined | String</td>
+<td>Text to indicate removable spool</td>
+<td><code>http://noaka.org/rdl/RemovableSpoolRepresentationAssignmentClass</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Removed attribute (1)</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Class Extension</th>
+<th>Attribute</th>
+<th>Data Type</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PipingNetworkSegmentExtension</td>
+<td>PlantArea</td>
+<td>Reference → <code>Plant/PlantStructure.PlantArea</code> (0..1)</td>
+<td>Introduced in 0.6.7. The area code is now given as text in <code>AreaCodeRepresentation</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Notes:</p>
+<ul>
+<li>Files made for 0.6.7 that use the <code>PlantArea</code> reference on a PipingNetworkSegment must be changed to use <code>AreaCodeRepresentation</code>.</li>
+<li>The Plant class <code>PlantArea</code> and its attribute <code>PlantAreaIdentificationCode</code> are still allowed in the profile. Only the reference from the segment is removed.</li>
+<li><code>RemovableSpoolRepresentation</code> is an attribute on the segment. The existing class <code>RemovableSpool</code> (symbol ND0262) is unchanged.</li>
+</ul>
+<p>No existing attribute changed its data type, multiplicity, description or RDL URI.</p>
+<h3 id="33-enumerations-and-type-code-packages">3.3 Enumerations and Type-Code Packages</h3>
+<p>All three enumerations (BlindPosition, PlugState, ValvePosition) and all five type-code packages (32 codes) are unchanged.</p>
+<h3 id="34-profile-scope-usageconstraint">3.4 Profile Scope (UsageConstraint)</h3>
+<p><strong>Allowed classes</strong>: 3 added, 0 removed (293 → 296).</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Entry</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Added</td>
+<td><code>DiscProfile.InformationModel.FirewaterMonitor</code></td>
+</tr>
+<tr>
+<td>Added</td>
+<td><code>DiscProfile.InformationModel.FirewaterMonitorWithFoam</code></td>
+</tr>
+<tr>
+<td>Added</td>
+<td><code>DiscProfile.InformationModel.PipeSlopeRatioBreak</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Allowed properties</strong>: 3 added, 1 removed (328 → 330).</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Entry</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Added</td>
+<td><code>DiscProfile.InformationModel.FlangeExtension.NominalDiameterRepresentation</code></td>
+</tr>
+<tr>
+<td>Added</td>
+<td><code>DiscProfile.InformationModel.PipingNetworkSegmentExtension.AreaCodeRepresentation</code></td>
+</tr>
+<tr>
+<td>Added</td>
+<td><code>DiscProfile.InformationModel.PipingNetworkSegmentExtension.RemovableSpoolRepresentation</code></td>
+</tr>
+<tr>
+<td>Removed</td>
+<td><code>DiscProfile.InformationModel.PipingNetworkSegmentExtension.PlantArea</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4-symbol-library-changes">4. Symbol Library Changes</h2>
+<p>Total symbols: 354 → 360. No symbols were removed. 6 were added and 3 were modified. Label template objects rose from 476 to 481.</p>
+<h3 id="41-new-symbols">4.1 New Symbols</h3>
+<p>All six have one variant, and rotation, mirroring and resizing in X and Y are allowed. The numbers ND0326 and ND0327 are not used in this release.</p>
+<h4 id="411-piping-components">4.1.1 Piping components</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Description</th>
+<th>Linked Class (<code>MetaData/usage</code>)</th>
+<th>Nodes</th>
+<th>Bounding Box</th>
+<th>Label templates</th>
+<th>0.6.8 symbol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ND0322</td>
+<td>Firewater Monitor</td>
+<td><code>DiscProfile.InformationModel.FirewaterMonitor</code></td>
+<td>2 Piping: (5, 0), (-5, 0)</td>
+<td>(-5, -5) – (5, 5)</td>
+<td><strong>A</strong> <code>&lt;ObjectDisplayName&gt;</code> (CenterTop)</td>
+<td><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMzIiIGhlaWdodD0iMTMyIiB2aWV3Qm94PSItNiAtNiAxMiAxMiI+PHBvbHlsaW5lIHBvaW50cz0iLTQsNCAzLjIzNTYsLTMuMjYzMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjAuMjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5Z29uIHBvaW50cz0iMi43NjM2LC0zLjczNTcgNC4zNzM2LC00LjQwMDggMy43MDgsLTIuNzkxMyIgZmlsbD0iIzAwMCIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjAuMjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5Z29uIHBvaW50cz0iLTUsLTUgNSwtNSA1LDUgLTUsNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjAuMjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxlbGxpcHNlIGN4PSIwIiBjeT0iMCIgcng9IjMiIHJ5PSIzIiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMC4yNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+" alt="ND0322 symbol, 0.6.8" style="max-width:none" /></td>
+</tr>
+<tr>
+<td>ND0323</td>
+<td>Firewater Monitor With Foam</td>
+<td><code>DiscProfile.InformationModel.FirewaterMonitorWithFoam</code></td>
+<td>2 Piping: (5, 0), (-5, 0)</td>
+<td>(-5, -5) – (5, 5)</td>
+<td><strong>A</strong> <code>&lt;ObjectDisplayName&gt;</code> (CenterTop)</td>
+<td><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMzIiIGhlaWdodD0iMTMyIiB2aWV3Qm94PSItNiAtNiAxMiAxMiI+PHBvbHlsaW5lIHBvaW50cz0iLTQsNCAzLjIzNTYsLTMuMjYzMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjAuMjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5Z29uIHBvaW50cz0iMi43NjM2LC0zLjczNTcgNC4zNzM2LC00LjQwMDggMy43MDgsLTIuNzkxMyIgZmlsbD0iIzAwMCIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjAuMjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5Z29uIHBvaW50cz0iLTUsLTUgNSwtNSA1LDUgLTUsNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjAuMjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxlbGxpcHNlIGN4PSIwIiBjeT0iMCIgcng9IjMiIHJ5PSIzIiBmaWxsPSIjMDAwIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMC4yNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+" alt="ND0323 symbol, 0.6.8" style="max-width:none" /></td>
+</tr>
+<tr>
+<td>ND0324</td>
+<td>Thermowell</td>
+<td><code>DiscProfile.InformationModel.Thermowell</code></td>
+<td>2 Piping: (2, 0), (-2, 0)<br>1 Instrumentation: (0, -10)</td>
+<td>(-2, -10) – (2, 0)</td>
+<td>None</td>
+<td><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NiIgaGVpZ2h0PSIxMzIiIHZpZXdCb3g9Ii0zIC0xMSA2IDEyIj48cG9seWxpbmUgcG9pbnRzPSItMiwtOCAyLC04IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMC4yNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTIsLTEwIDIsLTEwIiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMC4yNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTIsMCAyLDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIwLjI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSIwLDAgMCwtOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjAuMjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg==" alt="ND0324 symbol, 0.6.8" style="max-width:none" /></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>ND0322 and ND0323 have the same graphics: a square with a circle and a diagonal arrow. The circle is transparent in ND0322 and solid in ND0323.</li>
+<li>ND0324 is a second symbol for the class <code>Thermowell</code>. The existing symbol ND0021 is unchanged. It has two piping nodes only, while ND0324 also has an instrumentation node at the top of the well.</li>
+</ul>
+<h4 id="412-labels">4.1.2 Labels</h4>
+<p>All have <code>Core.Diagram.Label</code> as their usage class. They are text-only labels with no graphics, no nodes and a 0 × 0 bounding box, in the same way as ND0314–ND0321. All have a single CenterCenter label.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Description</th>
+<th>Label templates</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ND0325</td>
+<td>PipeSlopeRatio</td>
+<td><strong>A</strong> <code>&lt;PipeSlopeRatio&gt;</code></td>
+</tr>
+<tr>
+<td>ND0328</td>
+<td>ObjectDisplayName</td>
+<td><strong>A</strong> <code>&lt;ObjectDisplayName&gt;</code></td>
+</tr>
+<tr>
+<td>ND0329</td>
+<td>RemovableSpoolRepresentation</td>
+<td><strong>A</strong> <code>&lt;RemovableSpoolRepresentation&gt;</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="42-modified-symbols">4.2 Modified Symbols</h3>
+<h4 id="421-label-text-2-symbols">4.2.1 Label text (2 symbols)</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Description</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ND0045</td>
+<td>Mechanical Joint</td>
+<td>Label A, second line: <code>&lt;JointConnectionSize&gt;</code> → <code>&lt;NominalDiameterRepresentation&gt;</code>. The first line, <code>&lt;ObjectDisplayName&gt;</code>, is unchanged.</td>
+</tr>
+<tr>
+<td>ND0316</td>
+<td>PlantAreaIdentificationCode → AreaCodeRepresentation</td>
+<td>Label A <code>&lt;PlantAreaIdentificationCode&gt;</code> → <code>&lt;AreaCodeRepresentation&gt;</code>. The symbol description is changed in the same way.</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>ND0045 follows up a change made in 0.6.7, when <code>MechanicalJoint.JointConnectionSize</code> was removed from the class model but was still used in the label.</li>
+<li>ND0316 follows the change from <code>PlantArea</code> to <code>AreaCodeRepresentation</code> (§3.2).</li>
+</ul>
+<h4 id="422-graphics-1-symbol">4.2.2 Graphics (1 symbol)</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Description</th>
+<th>Change</th>
+<th>0.6.7 symbol</th>
+<th>0.6.8 symbol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ND0135</td>
+<td>Flow T. Orifice Plate</td>
+<td>The centre line now has an opening. The upper half runs from y = -4 to y = -1.125 (was y = 0), and the lower half from y = 1 (was y = 0) to y = 4. Bounding box, nodes and class linkage are unchanged.</td>
+<td><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NiIgaGVpZ2h0PSIxMTAiIHZpZXdCb3g9Ii0zIC01IDYgMTAiPjxwb2x5bGluZSBwb2ludHM9IjAsLTQgMCwwIiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMC4yNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iMCwwIDAsNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjAuMjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii0yLC00IC0yLDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIwLjI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSIyLC00IDIsNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjAuMjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg==" alt="ND0135 symbol, 0.6.7" style="max-width:none" /></td>
+<td><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NiIgaGVpZ2h0PSIxMTAiIHZpZXdCb3g9Ii0zIC01IDYgMTAiPjxwb2x5bGluZSBwb2ludHM9IjAsLTQgMCwtMS4xMjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIwLjI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSIwLDEgMCw0IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMC4yNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTIsLTQgLTIsNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjAuMjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9IjIsLTQgMiw0IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMC4yNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+" alt="ND0135 symbol, 0.6.8" style="max-width:none" /></td>
+</tr>
+</tbody>
+</table></div>
+<p>No other symbol had changes to geometry, nodes, labels, transformation flags, class linkage, variants, conditions or type codes.</p>
+<h3 id="43-removed-symbols">4.3 Removed Symbols</h3>
+<p>None.</p>
+  </main>
+</body>
+</html>

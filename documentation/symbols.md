@@ -1,6 +1,6 @@
-# DiscProfile 0.6.7 symbol catalogue
+# DiscProfile 0.6.8 symbol catalogue
 
-Generated from the official `DiscProfile.xml` by `npm run generate:docs`, rendered with the app's own SVG emitter — 354 symbols.
+Generated from the official `DiscProfile.xml` by `npm run generate:docs`, rendered with the app's own SVG emitter — 360 symbols.
 Conditional variants render their default variant; label-template placeholders are listed per symbol.
 
 | Symbol | Preview | Variants | Label templates |
@@ -58,7 +58,7 @@ Conditional variants render their default variant; label-template placeholders a
 | `ND0042B` | ![ND0042B](symbols/ND0042B.svg) | 2 (ValvePosition=NormallyClose) | &lt;NominalDiameterRepresentation&gt;&lt;ValveDataSheet&gt; ⏎ &lt;TrimType&gt; &lt;LockMechanism&gt; &lt;ShutoffCapability&gt; |
 | `ND0043` | ![ND0043](symbols/ND0043.svg) | 1 | &lt;TieInPointIdentifier&gt; ⏎ &lt;CommissioningPackage&gt;<br>&lt;ProcessPlantIdentificationCode&gt;-&lt;PlantSystemIdentificationCode&gt; |
 | `ND0044` | ![ND0044](symbols/ND0044.svg) | 1 | &lt;ObjectDisplayName&gt; |
-| `ND0045` | ![ND0045](symbols/ND0045.svg) | 1 | &lt;ObjectDisplayName&gt; ⏎ &lt;JointConnectionSize&gt; |
+| `ND0045` | ![ND0045](symbols/ND0045.svg) | 1 | &lt;ObjectDisplayName&gt; ⏎ &lt;NominalDiameterRepresentation&gt; |
 | `ND0046` | ![ND0046](symbols/ND0046.svg) | 1 | &lt;ObjectDisplayName&gt; |
 | `ND0048` | ![ND0048](symbols/ND0048.svg) | 1 | &lt;SpecialItemNumber&gt; |
 | `ND0049` | ![ND0049](symbols/ND0049.svg) | 1 | &lt;TypeCode&gt;<br>&lt;FailActionRepresentation&gt; |
@@ -353,9 +353,15 @@ Conditional variants render their default variant; label-template placeholders a
 | `ND0313B` | ![ND0313B](symbols/ND0313B.svg) | 2 (ValvePosition=NormallyOpen) | &lt;NominalDiameterRepresentation&gt;&lt;ValveDataSheet&gt; ⏎ &lt;TrimType&gt; &lt;LockMechanism&gt; &lt;ShutoffCapability&gt; |
 | `ND0314` | *(label-only)* | 1 | &lt;PipingToFromEndpoint&gt; |
 | `ND0315` | *(label-only)* | 1 | &lt;NominalDiameterRepresentation&gt; |
-| `ND0316` | *(label-only)* | 1 | &lt;PlantAreaIdentificationCode&gt; |
+| `ND0316` | *(label-only)* | 1 | &lt;AreaCodeRepresentation&gt; |
 | `ND0317` | *(label-only)* | 1 | &lt;HeatTracingTypeRepresentation&gt; |
 | `ND0318` | *(label-only)* | 1 | &lt;InsulationType&gt; |
 | `ND0319` | *(label-only)* | 1 | &lt;LineId&gt; |
 | `ND0320` | *(label-only)* | 1 | &lt;PipingClassCode&gt; |
 | `ND0321` | *(label-only)* | 1 | &lt;ScopeIdentification&gt; |
+| `ND0322` | ![ND0322](symbols/ND0322.svg) | 1 | &lt;ObjectDisplayName&gt; |
+| `ND0323` | ![ND0323](symbols/ND0323.svg) | 1 | &lt;ObjectDisplayName&gt; |
+| `ND0324` | ![ND0324](symbols/ND0324.svg) | 1 | — |
+| `ND0325` | *(label-only)* | 1 | &lt;PipeSlopeRatio&gt; |
+| `ND0328` | *(label-only)* | 1 | &lt;ObjectDisplayName&gt; |
+| `ND0329` | *(label-only)* | 1 | &lt;RemovableSpoolRepresentation&gt; |

@@ -370,7 +370,8 @@ mirrors only upstream's current release. Versioning lives in
 
 - `BUNDLED_PROFILE_VERSIONS`, `LATEST_BUNDLED_PROFILE` (Ctrl+Shift+L,
   generated symbols.md), `RIBBON_PROFILE_VERSIONS` (the ribbon minis —
-  three at most).
+  the three newest). Older releases lose their button, never their file:
+  drawings still import them, so Auto must be able to load them.
 - Releases ≥ 0.6.4 stamp `MetaData/version` and import
   `http://www.to.define/DiscProfile/<v>`. An unversioned import means
   0.6.3 (`PRE_STAMP_VERSION`), which therefore stays bundled.

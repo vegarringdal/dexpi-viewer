@@ -48,18 +48,25 @@ Stability bugs come first; start the multi-diagram work only after them.
 - **Profile property validation** — MDL-010 checks profile *classes*, but
   `DiscProfile/…` *properties* are never checked: a misspelled
   `DiscProfile/ItemTagg`, or a property the profile dropped (e.g.
-  `BreakValue1/2` in 0.6.7), passes silently. The profile declares them
+  `BreakValue1/2` in 0.6.7, or the segment's `PlantArea` reference in
+  0.6.8), passes silently. The profile declares them
   (ClassExtension/DataProperty, UsageConstraint allowed properties).
+- **Retake two manual screenshots** — `ribbon-file.png` still shows the
+  0.6.7 / 0.6.6 / 0.6.4 buttons and `status-bar.png` a pinned 0.6.4. Run
+  `node scripts/generateDocScreenshots.mjs ribbonFile statusBar` where a
+  Playwright browser can be installed, then change "0.6.4" to "0.6.6" in the
+  status-bar caption in getting-started.md. The script's switch to
+  auto-loading 0.6.3 has not been run yet.
 - **Self-validation of a loaded DiscProfile.xml** — symbols without
   variants, malformed conditions/templates (prior-art PRF-E01…E05).
 
 ## Waiting on data or the spec
 
-- **ND0043 template uses a renamed attribute (0.6.7)** — the template reads
+- **ND0043 template uses a renamed attribute (0.6.7, 0.6.8)** — the template reads
   `<TieInPointIdentifier>\n<CommissioningPackage>`, but 0.6.7 renamed the
   attribute to `CommissioningPackageIdentifier` (on Nozzle and PipeFitting)
   and declares nothing called `CommissioningPackage`. On a drawing that
-  follows 0.6.7 the second line is always blank. The director's rule is to
+  follows 0.6.7 or 0.6.8 the second line is always blank. The director's rule is to
   render what the selected profile publishes, with no alias. Being
   reported upstream to DISCDEXPI by the director's test user; no viewer
   change. Close this when a catalogue with a fixed template is bundled.
@@ -68,15 +75,18 @@ Stability bugs come first; start the multi-diagram work only after them.
   them. Revisit when a 0.6.7 sample drawing exists.
 - **Equipment boxes ND0300–ND0310** (0.6.6+) resolve placeholders by 2-hop
   search, which cannot tell a heat exchanger's cooling chamber from its
-  heating chamber. Needs a 0.6.6+ sample drawing.
-- **Annex B label table (Transfer Requirements rev 6.3)** says Left/Right is
+  heating chamber. Transfer Requirements rev 6.4 adds a third chamber: the
+  general attributes sit on one with ChamberFunction `Processing`, next to
+  `Cooling` (hot side) and `Heating` (cold side). Needs a 0.6.6+ sample
+  drawing.
+- **Annex B label table (Transfer Requirements rev 6.3, same in 6.4)** says Left/Right is
   unchanged at 90°/180°, contradicting its own "text always grows away from
   the symbol". The viewer follows the latter. To report to DISCDEXPI; revisit
   if they confirm the table as printed.
 - **`/Border` title block** is not drawn: no published catalogue ships its
   geometry (the exporting tool draws it). Spec/profile gap.
 - **Profile `LineStroke` overrides are untested on real data** — no bundled
-  catalogue (0.6.3–0.6.7) publishes a single `LineStroke` or
+  catalogue (0.6.3–0.6.8) publishes a single `LineStroke` or
   `AggregatedStroke`. Heat-trace styling finds LineStrokes regardless of
   nesting, and the signal-line matcher keys on an ancestor named after the
   representation literal; both are best-effort until a profile publishes

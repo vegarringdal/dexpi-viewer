@@ -45,15 +45,17 @@ const browser = await chromium.launch();
 // Page helpers
 // ---------------------------------------------------------------------------
 
-/** A fresh page with the sample loaded against its declared profile. */
-async function openSample({ profile = "0.6.3" } = {}) {
+/**
+ * A fresh page with the sample loaded against its declared profile (0.6.3).
+ * That release has no ribbon button, so auto-loading picks it.
+ */
+async function openSample() {
   const context = await browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: PIXEL_RATIO });
+  await context.addInitScript(() => {
+    localStorage.setItem("dexpi.profile", JSON.stringify({ autoLoad: true }));
+  });
   const page = await context.newPage();
   await page.goto(APP_URL, { waitUntil: "networkidle" });
-  if (profile) {
-    await page.getByRole("button", { name: profile, exact: true }).click();
-    await page.waitForTimeout(1200);
-  }
   const [chooser] = await Promise.all([
     page.waitForEvent("filechooser"),
     page.getByRole("button", { name: "Open", exact: true }).click(),
@@ -277,7 +279,7 @@ SHOTS.ribbonFile = async (page) => {
       { target: button(page, "Example"), at: "b" },
       { target: button(page, "Auto"), at: "l" },
       { target: button(page, "Custom profile"), at: "l" },
-      { target: await around(button(page, "0.6.7"), button(page, "0.6.4")), at: "b" },
+      { target: await around(button(page, "0.6.8"), button(page, "0.6.6")), at: "b" },
     ],
   });
 };
@@ -294,7 +296,7 @@ SHOTS.ribbonPanels = async (page) => {
 };
 
 SHOTS.statusBar = async (page) => {
-  await page.getByRole("button", { name: "0.6.4", exact: true }).click();
+  await page.getByRole("button", { name: "0.6.6", exact: true }).click();
   await page.waitForTimeout(1200);
   const p = await sheetToScreen(page, SPOT.pump);
   await page.mouse.move(p.x, p.y);

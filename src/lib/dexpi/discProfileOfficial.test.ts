@@ -9,8 +9,8 @@ import { normalizeLabelTemplateText } from "./labelExpression.ts";
 // first real, published profile data (earlier support was reconstructed from
 // the prior-art viewer). Every bundled release is a regression anchor: the
 // counts match the pack's own comparison reports (284 symbols in v0.6.3, 292
-// in v0.6.4, 343 in v0.6.6, 354 in v0.6.7), and those reports drive the diff
-// assertions.
+// in v0.6.4, 343 in v0.6.6, 354 in v0.6.7, 360 in v0.6.8), and those reports
+// drive the diff assertions.
 // -----------------------------------------------------------------------------
 
 const BUNDLED_DIR = join(__dirname, "../../../public/profiles");
@@ -66,6 +66,9 @@ const NODE_ONLY_SYMBOLS = ["ND0000", "ND0040", "ND0041"];
 /** §4.1.2 / §4.2.4 of the 0.6.7 report: ND0273 and the eight new text-only labels. */
 const TEXT_ONLY_IN_067 = ["ND0273", ...Array.from({ length: 8 }, (_, i) => `ND0${String(314 + i)}`)];
 
+/** §4.1.2 of the 0.6.8 report: the three new text-only labels. */
+const TEXT_ONLY_ADDED_IN_068 = ["ND0325", "ND0328", "ND0329"];
+
 const CATALOGUES: readonly CatalogueShape[] = [
   {
     version: "0.6.3",
@@ -98,6 +101,14 @@ const CATALOGUES: readonly CatalogueShape[] = [
     variants: 401,
     withTemplates: 253,
     primitiveless: [...NODE_ONLY_SYMBOLS, ...TEXT_ONLY_IN_067],
+  },
+  {
+    version: "0.6.8",
+    stamp: "0.6.8",
+    symbols: 360,
+    variants: 407,
+    withTemplates: 258,
+    primitiveless: [...NODE_ONLY_SYMBOLS, ...TEXT_ONLY_IN_067, ...TEXT_ONLY_ADDED_IN_068],
   },
 ];
 
@@ -437,6 +448,77 @@ describe("what 0.6.7 changed against 0.6.6", () => {
     expect(textPrimitives(v7, "ND0030")).toEqual(["DPE", "DPE"]);
     expect(templateTexts(v6, "ND0307B")).toContain("<Length>x<Height>x<Width>");
     expect(templateTexts(v7, "ND0307B")).toContain("<Length>x<Width>x<Height>");
+  });
+});
+
+// -----------------------------------------------------------------------------
+// 0.6.7 → 0.6.8 diff (DiscProfile_Changes_0.6.7_to_0.6.8.md §3, §4). Additive
+// except that the segment's PlantArea reference became the text attribute
+// AreaCodeRepresentation, which ND0316 now shows.
+// -----------------------------------------------------------------------------
+
+/** §4.1 — every symbol 0.6.8 adds. */
+const SYMBOLS_ADDED_IN_068 = ["ND0322", "ND0323", "ND0324", ...TEXT_ONLY_ADDED_IN_068];
+
+/** §3.1 — each new class with its supertype. */
+const CLASSES_ADDED_IN_068: Readonly<Record<string, string>> = {
+  FirewaterMonitor: "Plant/Piping.PipingComponent",
+  FirewaterMonitorWithFoam: "Plant/Piping.PipingComponent",
+  PipeSlopeRatioBreak: "DiscProfile/InformationModel.LogicalBreak",
+};
+
+describe("what 0.6.8 changed against 0.6.7", () => {
+  const v7 = loadBundledProfile("0.6.7");
+  const v8 = loadBundledProfile("0.6.8");
+
+  it("adds 6 symbols and removes none (§4.1, §4.3)", () => {
+    const added = bareSymbolNames(v8).filter((k) => !v7.symbols.has(k));
+    expect(added.sort()).toEqual([...SYMBOLS_ADDED_IN_068].sort());
+    expect(bareSymbolNames(v7).filter((k) => !v8.symbols.has(k))).toEqual([]);
+  });
+
+  it("adds three classes and removes none (§3.1)", () => {
+    for (const [name, superType] of Object.entries(CLASSES_ADDED_IN_068)) {
+      const key = `DiscProfile/InformationModel.${name}`;
+      expect(v7.classSupers.has(key)).toBe(false);
+      expect(v8.classSupers.get(key)).toEqual([superType]);
+    }
+    expect([...v7.classSupers.keys()].filter((k) => !v8.classSupers.has(k))).toEqual([]);
+  });
+
+  it("draws the monitors with a name label and the thermowell without one (§4.1.1)", () => {
+    for (const symbol of ["ND0322", "ND0323"]) {
+      expect(templateTexts(v8, symbol)).toEqual(["<ObjectDisplayName>"]);
+      expect(v8.symbols.get(symbol)?.variants[0]?.primitives.length).toBeGreaterThan(0);
+    }
+    expect(templateTexts(v8, "ND0324")).toEqual([]);
+    expect(v8.symbols.get("ND0324")?.variants[0]?.primitives.length).toBeGreaterThan(0);
+  });
+
+  it("adds the slope, name and removable-spool text labels (§4.1.2)", () => {
+    expect(TEXT_ONLY_ADDED_IN_068.map((symbol) => templateTexts(v8, symbol))).toEqual([
+      ["<PipeSlopeRatio>"],
+      ["<ObjectDisplayName>"],
+      ["<RemovableSpoolRepresentation>"],
+    ]);
+  });
+
+  it("changes no label text but ND0045's size and ND0316's area code (§4.2.1)", () => {
+    const changed = bareSymbolNames(v7).filter(
+      (name) => templateTexts(v7, name).join("|") !== templateTexts(v8, name).join("|"),
+    );
+    expect(changed.sort()).toEqual(["ND0045", "ND0316"]);
+    expect(templateTexts(v7, "ND0045")).toEqual(["<ObjectDisplayName>\n<JointConnectionSize>"]);
+    expect(templateTexts(v8, "ND0045")).toEqual(["<ObjectDisplayName>\n<NominalDiameterRepresentation>"]);
+    expect(templateTexts(v7, "ND0316")).toEqual(["<PlantAreaIdentificationCode>"]);
+    expect(templateTexts(v8, "ND0316")).toEqual(["<AreaCodeRepresentation>"]);
+  });
+
+  it("redraws only the orifice plate ND0135 (§4.2.2)", () => {
+    const primitivesOf = (profile: DiscProfile, name: string) =>
+      JSON.stringify(profile.symbols.get(name)?.variants.map((v) => v.primitives));
+    const redrawn = bareSymbolNames(v7).filter((name) => primitivesOf(v7, name) !== primitivesOf(v8, name));
+    expect(redrawn).toEqual(["ND0135"]);
   });
 });
 

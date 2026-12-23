@@ -16,20 +16,19 @@
 export const PRE_STAMP_VERSION = "0.6.3";
 
 /** Bundled catalogues, newest first — everything Auto and the loader can resolve. */
-export const BUNDLED_PROFILE_VERSIONS = ["0.6.7", "0.6.6", "0.6.4", "0.6.3"] as const;
+export const BUNDLED_PROFILE_VERSIONS = ["0.6.8", "0.6.7", "0.6.6", "0.6.4", "0.6.3"] as const;
 
 export type BundledProfileVersion = (typeof BUNDLED_PROFILE_VERSIONS)[number];
 
 /**
- * The bundled catalogues the ribbon offers as pin buttons, newest first.
- * 0.6.3 stays bundled — Auto loads it for unversioned imports and the
- * DISC_EXAMPLE-14 blueprints only validate against it — but is no longer
- * offered for pinning (director, 2026-11-18).
+ * The bundled catalogues the ribbon offers as pin buttons: the three newest.
+ * Older releases stay bundled, because drawings still import them and Auto
+ * must resolve those imports.
  */
-export const RIBBON_PROFILE_VERSIONS: readonly BundledProfileVersion[] = ["0.6.7", "0.6.6", "0.6.4"];
+export const RIBBON_PROFILE_VERSIONS: readonly BundledProfileVersion[] = ["0.6.8", "0.6.7", "0.6.6"];
 
 /** The newest bundled catalogue — what the ribbon's profile hotkey loads. */
-export const LATEST_BUNDLED_PROFILE: BundledProfileVersion = "0.6.7";
+export const LATEST_BUNDLED_PROFILE: BundledProfileVersion = "0.6.8";
 
 export function isBundledProfileVersion(value: string): value is BundledProfileVersion {
   return BUNDLED_PROFILE_VERSIONS.some((v) => v === value);

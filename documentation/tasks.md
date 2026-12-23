@@ -6,7 +6,7 @@ Short recipes for the things people open the viewer for. Each links to the page 
 
 <!-- steps -->
 1. Press **Open** and choose the `.xml` file, or drop it on the window. → [Getting started](getting-started.md#open-a-file)
-2. Check the status bar. An **amber** profile means the wrong DISC catalogue is loaded; pick the version the document declares in ribbon → Profile.
+2. Check the status bar. An **amber** profile means the wrong DISC catalogue is loaded; pick the version the document declares in ribbon → Profile. For 0.6.4 and 0.6.3, which have no button, turn on **Settings → Profile → Auto-load the declared profile** and press **Auto**.
 3. Read the **Validation** tab. Start with **Errors**, then Warnings. → [Validation](validation.md#work-through-the-findings)
 4. Press **Excel** in the Validation panel to send the findings back. Each row has the source line and XPath, so the author can find it in their XML editor.
 

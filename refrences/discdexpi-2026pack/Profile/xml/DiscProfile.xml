@@ -1,8 +1,8 @@
-<Model name="DiscProfile" uri="http://www.to.define/DiscProfile/0.6.7">
+<Model name="DiscProfile" uri="http://www.to.define/DiscProfile/0.6.8">
   <Import prefix="Core" source="https://data.dexpi.org/models/2.0.0/Core.xml"/>
   <Import prefix="MetaData" source="https://data.dexpi.org/models/2.0.0/MetaData.xml"/>
   <Import prefix="Plant" source="https://data.dexpi.org/models/2.0.0/Plant.xml"/>
-  <Import prefix="Profile" source="http://www.dexpi.org/specification/Temp/Profile/0.6.7"/>
+  <Import prefix="Profile" source="http://www.dexpi.org/specification/Temp/Profile/0.6.8"/>
   <Package name="InformationModel">
     <ConcreteClass name="AcousticNoiseReducer" superTypes="Plant/Piping.PipingComponent">
       <Data property="MetaData/description">
@@ -1164,6 +1164,45 @@ Predefined instances of :sp:name:`ControlledActuatorTypeCode` are listed in Pack
         <String>FIN EXCHANGER</String>
       </Data>
     </ConcreteClass>
+    <ConcreteClass name="FirewaterMonitor" superTypes="Plant/Piping.PipingComponent">
+      <Data property="MetaData/description">
+        <String>Firewater Monitor</String>
+      </Data>
+      <Data property="MetaData/rdl_uri">
+        <String>http://data.posccaesar.org/rdl/RDS485549</String>
+      </Data>
+      <Data property="MetaData/rdl_label">
+        <String>FIREWATER MONITOR</String>
+      </Data>
+    </ConcreteClass>
+    <ConcreteClass name="FirewaterMonitorWithFoam" superTypes="Plant/Piping.PipingComponent">
+      <Data property="MetaData/description">
+        <String>Firewater Monitor With Foam</String>
+      </Data>
+      <Data property="MetaData/rdl_uri">
+        <String>http://noaka.org/rdl/FirewaterMonitorWithFoam</String>
+      </Data>
+      <Data property="MetaData/rdl_label">
+        <String>FIREWATER MONITOR WITH FOAM</String>
+      </Data>
+    </ConcreteClass>
+    <ClassExtension name="FlangeExtension" baseType="Plant/Piping.Flange">
+      <DataProperty name="NominalDiameterRepresentation" isOrdered="false" isUnique="false" lower="0" upper="1">
+        <UnionDataType>
+          <DataTypeReference type="Builtin/Undefined"/>
+          <DataTypeReference type="Builtin/String"/>
+        </UnionDataType>
+        <Data property="MetaData/description">
+          <String>Nominal diameter for the flange</String>
+        </Data>
+        <Data property="MetaData/rdl_uri">
+          <String>http://sandbox.dexpi.org/rdl/NominalDiameterRepresentationAssignmentClass</String>
+        </Data>
+        <Data property="MetaData/rdl_label">
+          <String>NOMINAL DIAMETER REPRESENTATION ASSIGNMENT CLASS</String>
+        </Data>
+      </DataProperty>
+    </ClassExtension>
     <ConcreteClass name="FlangeSpadeSpacer" superTypes="Plant/Piping.PipingComponent">
       <Data property="MetaData/description">
         <String>Flange Spade Spacer</String>
@@ -2691,6 +2730,17 @@ Predefined instances of :sp:name:`MotorTypeCode` are listed in Package :sp:eleme
         </Data>
       </DataProperty>
     </ClassExtension>
+    <ConcreteClass name="PipeSlopeRatioBreak" superTypes="/InformationModel.LogicalBreak">
+      <Data property="MetaData/description">
+        <String>Pipe Slope Ratio Break</String>
+      </Data>
+      <Data property="MetaData/rdl_uri">
+        <String>http://noaka.org/rdl/PipeSlopeRatioBreak</String>
+      </Data>
+      <Data property="MetaData/rdl_label">
+        <String>PIPE SLOPE RATIO BREAK</String>
+      </Data>
+    </ConcreteClass>
     <ConcreteClass name="PipeUnion" superTypes="Plant/Piping.PipingComponent">
       <Data property="MetaData/description">
         <String>An 'artefact' that is an assembly of three items comprising of two threaded ends and a center piece that draws the two ends together when rotated.</String>
@@ -2821,6 +2871,21 @@ Predefined instances of :sp:name:`MotorTypeCode` are listed in Package :sp:eleme
       </DataProperty>
     </ClassExtension>
     <ClassExtension name="PipingNetworkSegmentExtension" baseType="Plant/Piping.PipingNetworkSegment">
+      <DataProperty name="AreaCodeRepresentation" isOrdered="false" isUnique="false" lower="0" upper="1">
+        <UnionDataType>
+          <DataTypeReference type="Builtin/Undefined"/>
+          <DataTypeReference type="Builtin/String"/>
+        </UnionDataType>
+        <Data property="MetaData/description">
+          <String>Area code for piping segment</String>
+        </Data>
+        <Data property="MetaData/rdl_uri">
+          <String>http://noaka.org/rdl/AreaCodeRepresentationAssignmentClass</String>
+        </Data>
+        <Data property="MetaData/rdl_label">
+          <String>AREA CODE REPRESENTATION ASSIGNMENT CLASS</String>
+        </Data>
+      </DataProperty>
       <DataProperty name="IsHeatTracingSafetyCritical" isOrdered="false" isUnique="false" lower="0" upper="1">
         <UnionDataType>
           <DataTypeReference type="Builtin/Undefined"/>
@@ -2886,9 +2951,21 @@ Predefined instances of :sp:name:`MotorTypeCode` are listed in Package :sp:eleme
           <String>PIPE SLOPE RATIO ASSIGNMENT CLASS</String>
         </Data>
       </DataProperty>
-      <ReferenceProperty name="PlantArea" isOrdered="false" isUnique="false" lower="0" oppositeLower="0" upper="1">
-        <ClassReference type="Plant/PlantStructure.PlantArea"/>
-      </ReferenceProperty>
+      <DataProperty name="RemovableSpoolRepresentation" isOrdered="false" isUnique="false" lower="0" upper="1">
+        <UnionDataType>
+          <DataTypeReference type="Builtin/Undefined"/>
+          <DataTypeReference type="Builtin/String"/>
+        </UnionDataType>
+        <Data property="MetaData/description">
+          <String>Text to indicate removable spool</String>
+        </Data>
+        <Data property="MetaData/rdl_uri">
+          <String>http://noaka.org/rdl/RemovableSpoolRepresentationAssignmentClass</String>
+        </Data>
+        <Data property="MetaData/rdl_label">
+          <String>REMOVABLE SPOOL REPRESENTATION ASSIGNMENT CLASS</String>
+        </Data>
+      </DataProperty>
       <DataProperty name="ScopeIdentification" isOrdered="false" isUnique="false" lower="0" upper="1">
         <UnionDataType>
           <DataTypeReference type="Builtin/Undefined"/>
@@ -34291,7 +34368,7 @@ Predefined instances of :sp:name:`TurbineTypeCode` are listed in Package :sp:ele
                 </Data>
                 <Data property="Text">
                   <String>&lt;ObjectDisplayName&gt;
-&lt;JointConnectionSize&gt;</String>
+&lt;NominalDiameterRepresentation&gt;</String>
                 </Data>
               </Object>
             </Components>
@@ -87171,7 +87248,7 @@ Predefined instances of :sp:name:`TurbineTypeCode` are listed in Package :sp:ele
                       <Double>0.0</Double>
                     </Data>
                     <Data property="Y">
-                      <Double>0.0</Double>
+                      <Double>-1.125</Double>
                     </Data>
                   </AggregatedDataValue>
                 </Data>
@@ -87206,7 +87283,7 @@ Predefined instances of :sp:name:`TurbineTypeCode` are listed in Package :sp:ele
                       <Double>0.0</Double>
                     </Data>
                     <Data property="Y">
-                      <Double>0.0</Double>
+                      <Double>1.0</Double>
                     </Data>
                   </AggregatedDataValue>
                   <AggregatedDataValue type="Core/Diagram.Point">
@@ -199830,7 +199907,7 @@ Predefined instances of :sp:name:`TurbineTypeCode` are listed in Package :sp:ele
                   <Double>3.3</Double>
                 </Data>
                 <Data property="Text">
-                  <String>&lt;PlantAreaIdentificationCode&gt;</String>
+                  <String>&lt;AreaCodeRepresentation&gt;</String>
                 </Data>
               </Object>
             </Components>
@@ -199870,7 +199947,7 @@ Predefined instances of :sp:name:`TurbineTypeCode` are listed in Package :sp:ele
           </Object>
         </Components>
         <Data property="MetaData/description">
-          <String>PlantAreaIdentificationCode</String>
+          <String>AreaCodeRepresentation</String>
         </Data>
         <Data property="MetaData/usage">
           <String>Core.Diagram.Label</String>
@@ -200326,6 +200403,1265 @@ Predefined instances of :sp:name:`TurbineTypeCode` are listed in Package :sp:ele
           <String>Core.Diagram.Label</String>
         </Data>
       </Object>
+      <Object name="ND0322" type="Profile/Symbol">
+        <Components property="Variants">
+          <Object name="ND0322_0" type="Profile/SymbolVariant">
+            <Components property="LabelTemplates">
+              <Object type="Profile/LabelTemplate">
+                <Data property="Alignment">
+                  <DataReference data="Core/Diagram.TextAlignment.CenterTop"/>
+                </Data>
+                <Data property="Color">
+                  <AggregatedDataValue type="Core/Diagram.Color">
+                    <Data property="B">
+                      <Integer>0</Integer>
+                    </Data>
+                    <Data property="G">
+                      <Integer>0</Integer>
+                    </Data>
+                    <Data property="R">
+                      <Integer>0</Integer>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="Font">
+                  <String>Arial</String>
+                </Data>
+                <Data property="Index">
+                  <String>A</String>
+                </Data>
+                <Data property="Position">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>0.0</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>5.5</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="Rotation">
+                  <Double>0.0</Double>
+                </Data>
+                <Data property="Size">
+                  <Double>3.3</Double>
+                </Data>
+                <Data property="Text">
+                  <String>&lt;ObjectDisplayName&gt;</String>
+                </Data>
+              </Object>
+            </Components>
+            <Data property="MaxX">
+              <Double>5.0</Double>
+            </Data>
+            <Data property="MaxY">
+              <Double>5.0</Double>
+            </Data>
+            <Data property="MinX">
+              <Double>-5.0</Double>
+            </Data>
+            <Data property="MinY">
+              <Double>-5.0</Double>
+            </Data>
+            <Data property="MirroringAllowed">
+              <Boolean>true</Boolean>
+            </Data>
+            <Data property="Name">
+              <String>ND0322_0</String>
+            </Data>
+            <Components property="NodePositions">
+              <Object type="Profile/NodePosition">
+                <Data property="Directions">
+                  <Double>0.0</Double>
+                </Data>
+                <Data property="MaxCount">
+                  <Integer>1</Integer>
+                </Data>
+                <Data property="MinCount">
+                  <Integer>0</Integer>
+                </Data>
+                <Data property="Position">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>5.0</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>0.0</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="Type">
+                  <DataReference data="Profile/NodePositionType.Piping"/>
+                </Data>
+              </Object>
+              <Object type="Profile/NodePosition">
+                <Data property="Directions">
+                  <Double>180.0</Double>
+                </Data>
+                <Data property="MaxCount">
+                  <Integer>1</Integer>
+                </Data>
+                <Data property="MinCount">
+                  <Integer>0</Integer>
+                </Data>
+                <Data property="Position">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>-5.0</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>0.0</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="Type">
+                  <DataReference data="Profile/NodePositionType.Piping"/>
+                </Data>
+              </Object>
+            </Components>
+            <Components property="Primitives">
+              <Object type="Core/Diagram.PolyLine">
+                <Data property="Points">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>-4.0</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>4.0</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>3.2356250000000006</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>-3.263125</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="Stroke">
+                  <AggregatedDataValue type="Core/Diagram.Stroke">
+                    <Data property="Color">
+                      <AggregatedDataValue type="Core/Diagram.Color">
+                        <Data property="B">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="G">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="R">
+                          <Integer>0</Integer>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="DashStyle">
+                      <DataReference data="Core/Diagram.DashStyle.Solid"/>
+                    </Data>
+                    <Data property="Width">
+                      <Double>0.25</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+              </Object>
+              <Object type="Core/Diagram.Polygon">
+                <Data property="FillStyle">
+                  <DataReference data="Core/Diagram.FillStyle.Solid"/>
+                </Data>
+                <Data property="Points">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>2.7636021035701432</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>-3.735714969530461</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>4.373595855984264</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>-4.400837285584058</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>3.7080315981924254</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>-2.791285474908179</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="Stroke">
+                  <AggregatedDataValue type="Core/Diagram.Stroke">
+                    <Data property="Color">
+                      <AggregatedDataValue type="Core/Diagram.Color">
+                        <Data property="B">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="G">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="R">
+                          <Integer>0</Integer>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="DashStyle">
+                      <DataReference data="Core/Diagram.DashStyle.Solid"/>
+                    </Data>
+                    <Data property="Width">
+                      <Double>0.25</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+              </Object>
+              <Object type="Core/Diagram.Polygon">
+                <Data property="FillStyle">
+                  <DataReference data="Core/Diagram.FillStyle.Transparent"/>
+                </Data>
+                <Data property="Points">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>-5.0</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>-5.0</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>5.0</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>-5.0</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>5.0</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>5.0</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>-5.0</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>5.0</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="Stroke">
+                  <AggregatedDataValue type="Core/Diagram.Stroke">
+                    <Data property="Color">
+                      <AggregatedDataValue type="Core/Diagram.Color">
+                        <Data property="B">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="G">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="R">
+                          <Integer>0</Integer>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="DashStyle">
+                      <DataReference data="Core/Diagram.DashStyle.Solid"/>
+                    </Data>
+                    <Data property="Width">
+                      <Double>0.25</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+              </Object>
+              <Object type="Core/Diagram.Ellipse">
+                <Data property="Center">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>0.0</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>0.0</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="FillStyle">
+                  <DataReference data="Core/Diagram.FillStyle.Transparent"/>
+                </Data>
+                <Data property="HorizontalSemiAxis">
+                  <Double>3.0</Double>
+                </Data>
+                <Data property="Rotation">
+                  <Double>0.0</Double>
+                </Data>
+                <Data property="Stroke">
+                  <AggregatedDataValue type="Core/Diagram.Stroke">
+                    <Data property="Color">
+                      <AggregatedDataValue type="Core/Diagram.Color">
+                        <Data property="B">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="G">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="R">
+                          <Integer>0</Integer>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="DashStyle">
+                      <DataReference data="Core/Diagram.DashStyle.Solid"/>
+                    </Data>
+                    <Data property="Width">
+                      <Double>0.25</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="VerticalSemiAxis">
+                  <Double>3.0</Double>
+                </Data>
+              </Object>
+            </Components>
+            <Data property="ResizingXAllowed">
+              <Boolean>true</Boolean>
+            </Data>
+            <Data property="ResizingYAllowed">
+              <Boolean>true</Boolean>
+            </Data>
+            <Data property="RotationAllowed">
+              <Boolean>true</Boolean>
+            </Data>
+            <Data property="SymbolRegistrationNumber">
+              <String>ND0322_0</String>
+            </Data>
+            <Data property="VariantNumber">
+              <Integer>0</Integer>
+            </Data>
+          </Object>
+        </Components>
+        <Data property="MetaData/description">
+          <String>Firewater Monitor</String>
+        </Data>
+        <Data property="MetaData/usage">
+          <String>DiscProfile.InformationModel.FirewaterMonitor</String>
+        </Data>
+      </Object>
+      <Object name="ND0323" type="Profile/Symbol">
+        <Components property="Variants">
+          <Object name="ND0323_0" type="Profile/SymbolVariant">
+            <Components property="LabelTemplates">
+              <Object type="Profile/LabelTemplate">
+                <Data property="Alignment">
+                  <DataReference data="Core/Diagram.TextAlignment.CenterTop"/>
+                </Data>
+                <Data property="Color">
+                  <AggregatedDataValue type="Core/Diagram.Color">
+                    <Data property="B">
+                      <Integer>0</Integer>
+                    </Data>
+                    <Data property="G">
+                      <Integer>0</Integer>
+                    </Data>
+                    <Data property="R">
+                      <Integer>0</Integer>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="Font">
+                  <String>Arial</String>
+                </Data>
+                <Data property="Index">
+                  <String>A</String>
+                </Data>
+                <Data property="Position">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>0.0</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>5.5</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="Rotation">
+                  <Double>0.0</Double>
+                </Data>
+                <Data property="Size">
+                  <Double>3.3</Double>
+                </Data>
+                <Data property="Text">
+                  <String>&lt;ObjectDisplayName&gt;</String>
+                </Data>
+              </Object>
+            </Components>
+            <Data property="MaxX">
+              <Double>5.0</Double>
+            </Data>
+            <Data property="MaxY">
+              <Double>5.0</Double>
+            </Data>
+            <Data property="MinX">
+              <Double>-5.0</Double>
+            </Data>
+            <Data property="MinY">
+              <Double>-5.0</Double>
+            </Data>
+            <Data property="MirroringAllowed">
+              <Boolean>true</Boolean>
+            </Data>
+            <Data property="Name">
+              <String>ND0323_0</String>
+            </Data>
+            <Components property="NodePositions">
+              <Object type="Profile/NodePosition">
+                <Data property="Directions">
+                  <Double>0.0</Double>
+                </Data>
+                <Data property="MaxCount">
+                  <Integer>1</Integer>
+                </Data>
+                <Data property="MinCount">
+                  <Integer>0</Integer>
+                </Data>
+                <Data property="Position">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>5.0</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>0.0</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="Type">
+                  <DataReference data="Profile/NodePositionType.Piping"/>
+                </Data>
+              </Object>
+              <Object type="Profile/NodePosition">
+                <Data property="Directions">
+                  <Double>180.0</Double>
+                </Data>
+                <Data property="MaxCount">
+                  <Integer>1</Integer>
+                </Data>
+                <Data property="MinCount">
+                  <Integer>0</Integer>
+                </Data>
+                <Data property="Position">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>-5.0</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>0.0</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="Type">
+                  <DataReference data="Profile/NodePositionType.Piping"/>
+                </Data>
+              </Object>
+            </Components>
+            <Components property="Primitives">
+              <Object type="Core/Diagram.PolyLine">
+                <Data property="Points">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>-4.0</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>4.0</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>3.2356250000000006</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>-3.263125</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="Stroke">
+                  <AggregatedDataValue type="Core/Diagram.Stroke">
+                    <Data property="Color">
+                      <AggregatedDataValue type="Core/Diagram.Color">
+                        <Data property="B">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="G">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="R">
+                          <Integer>0</Integer>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="DashStyle">
+                      <DataReference data="Core/Diagram.DashStyle.Solid"/>
+                    </Data>
+                    <Data property="Width">
+                      <Double>0.25</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+              </Object>
+              <Object type="Core/Diagram.Polygon">
+                <Data property="FillStyle">
+                  <DataReference data="Core/Diagram.FillStyle.Solid"/>
+                </Data>
+                <Data property="Points">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>2.7636021035701432</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>-3.735714969530461</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>4.373595855984264</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>-4.400837285584058</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>3.7080315981924254</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>-2.791285474908179</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="Stroke">
+                  <AggregatedDataValue type="Core/Diagram.Stroke">
+                    <Data property="Color">
+                      <AggregatedDataValue type="Core/Diagram.Color">
+                        <Data property="B">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="G">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="R">
+                          <Integer>0</Integer>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="DashStyle">
+                      <DataReference data="Core/Diagram.DashStyle.Solid"/>
+                    </Data>
+                    <Data property="Width">
+                      <Double>0.25</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+              </Object>
+              <Object type="Core/Diagram.Polygon">
+                <Data property="FillStyle">
+                  <DataReference data="Core/Diagram.FillStyle.Transparent"/>
+                </Data>
+                <Data property="Points">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>-5.0</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>-5.0</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>5.0</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>-5.0</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>5.0</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>5.0</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>-5.0</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>5.0</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="Stroke">
+                  <AggregatedDataValue type="Core/Diagram.Stroke">
+                    <Data property="Color">
+                      <AggregatedDataValue type="Core/Diagram.Color">
+                        <Data property="B">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="G">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="R">
+                          <Integer>0</Integer>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="DashStyle">
+                      <DataReference data="Core/Diagram.DashStyle.Solid"/>
+                    </Data>
+                    <Data property="Width">
+                      <Double>0.25</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+              </Object>
+              <Object type="Core/Diagram.Ellipse">
+                <Data property="Center">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>0.0</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>0.0</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="FillStyle">
+                  <DataReference data="Core/Diagram.FillStyle.Solid"/>
+                </Data>
+                <Data property="HorizontalSemiAxis">
+                  <Double>3.0</Double>
+                </Data>
+                <Data property="Rotation">
+                  <Double>0.0</Double>
+                </Data>
+                <Data property="Stroke">
+                  <AggregatedDataValue type="Core/Diagram.Stroke">
+                    <Data property="Color">
+                      <AggregatedDataValue type="Core/Diagram.Color">
+                        <Data property="B">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="G">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="R">
+                          <Integer>0</Integer>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="DashStyle">
+                      <DataReference data="Core/Diagram.DashStyle.Solid"/>
+                    </Data>
+                    <Data property="Width">
+                      <Double>0.25</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="VerticalSemiAxis">
+                  <Double>3.0</Double>
+                </Data>
+              </Object>
+            </Components>
+            <Data property="ResizingXAllowed">
+              <Boolean>true</Boolean>
+            </Data>
+            <Data property="ResizingYAllowed">
+              <Boolean>true</Boolean>
+            </Data>
+            <Data property="RotationAllowed">
+              <Boolean>true</Boolean>
+            </Data>
+            <Data property="SymbolRegistrationNumber">
+              <String>ND0323_0</String>
+            </Data>
+            <Data property="VariantNumber">
+              <Integer>0</Integer>
+            </Data>
+          </Object>
+        </Components>
+        <Data property="MetaData/description">
+          <String>Firewater Monitor With Foam</String>
+        </Data>
+        <Data property="MetaData/usage">
+          <String>DiscProfile.InformationModel.FirewaterMonitorWithFoam</String>
+        </Data>
+      </Object>
+      <Object name="ND0324" type="Profile/Symbol">
+        <Components property="Variants">
+          <Object name="ND0324_0" type="Profile/SymbolVariant">
+            <Data property="MaxX">
+              <Double>2.0</Double>
+            </Data>
+            <Data property="MaxY">
+              <Double>0.0</Double>
+            </Data>
+            <Data property="MinX">
+              <Double>-2.0</Double>
+            </Data>
+            <Data property="MinY">
+              <Double>-10.0</Double>
+            </Data>
+            <Data property="MirroringAllowed">
+              <Boolean>true</Boolean>
+            </Data>
+            <Data property="Name">
+              <String>ND0324_0</String>
+            </Data>
+            <Components property="NodePositions">
+              <Object type="Profile/NodePosition">
+                <Data property="Directions">
+                  <Double>0.0</Double>
+                </Data>
+                <Data property="MaxCount">
+                  <Integer>1</Integer>
+                </Data>
+                <Data property="MinCount">
+                  <Integer>0</Integer>
+                </Data>
+                <Data property="Position">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>2.0</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>0.0</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="Type">
+                  <DataReference data="Profile/NodePositionType.Piping"/>
+                </Data>
+              </Object>
+              <Object type="Profile/NodePosition">
+                <Data property="Directions">
+                  <Double>180.0</Double>
+                </Data>
+                <Data property="MaxCount">
+                  <Integer>1</Integer>
+                </Data>
+                <Data property="MinCount">
+                  <Integer>0</Integer>
+                </Data>
+                <Data property="Position">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>-2.0</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>0.0</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="Type">
+                  <DataReference data="Profile/NodePositionType.Piping"/>
+                </Data>
+              </Object>
+              <Object type="Profile/NodePosition">
+                <Data property="Directions">
+                  <Double>270.0</Double>
+                </Data>
+                <Data property="MaxCount">
+                  <Integer>1</Integer>
+                </Data>
+                <Data property="MinCount">
+                  <Integer>0</Integer>
+                </Data>
+                <Data property="Position">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>0.0</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>-10.0</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="Type">
+                  <DataReference data="Profile/NodePositionType.Instrumentation"/>
+                </Data>
+              </Object>
+            </Components>
+            <Components property="Primitives">
+              <Object type="Core/Diagram.PolyLine">
+                <Data property="Points">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>-2.0</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>-8.0</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>2.0</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>-8.0</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="Stroke">
+                  <AggregatedDataValue type="Core/Diagram.Stroke">
+                    <Data property="Color">
+                      <AggregatedDataValue type="Core/Diagram.Color">
+                        <Data property="B">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="G">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="R">
+                          <Integer>0</Integer>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="DashStyle">
+                      <DataReference data="Core/Diagram.DashStyle.Solid"/>
+                    </Data>
+                    <Data property="Width">
+                      <Double>0.25</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+              </Object>
+              <Object type="Core/Diagram.PolyLine">
+                <Data property="Points">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>-2.0</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>-10.0</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>2.0</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>-10.0</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="Stroke">
+                  <AggregatedDataValue type="Core/Diagram.Stroke">
+                    <Data property="Color">
+                      <AggregatedDataValue type="Core/Diagram.Color">
+                        <Data property="B">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="G">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="R">
+                          <Integer>0</Integer>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="DashStyle">
+                      <DataReference data="Core/Diagram.DashStyle.Solid"/>
+                    </Data>
+                    <Data property="Width">
+                      <Double>0.25</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+              </Object>
+              <Object type="Core/Diagram.PolyLine">
+                <Data property="Points">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>-2.0</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>0.0</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>2.0</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>0.0</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="Stroke">
+                  <AggregatedDataValue type="Core/Diagram.Stroke">
+                    <Data property="Color">
+                      <AggregatedDataValue type="Core/Diagram.Color">
+                        <Data property="B">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="G">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="R">
+                          <Integer>0</Integer>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="DashStyle">
+                      <DataReference data="Core/Diagram.DashStyle.Solid"/>
+                    </Data>
+                    <Data property="Width">
+                      <Double>0.25</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+              </Object>
+              <Object type="Core/Diagram.PolyLine">
+                <Data property="Points">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>0.0</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>0.0</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>0.0</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>-8.0</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="Stroke">
+                  <AggregatedDataValue type="Core/Diagram.Stroke">
+                    <Data property="Color">
+                      <AggregatedDataValue type="Core/Diagram.Color">
+                        <Data property="B">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="G">
+                          <Integer>0</Integer>
+                        </Data>
+                        <Data property="R">
+                          <Integer>0</Integer>
+                        </Data>
+                      </AggregatedDataValue>
+                    </Data>
+                    <Data property="DashStyle">
+                      <DataReference data="Core/Diagram.DashStyle.Solid"/>
+                    </Data>
+                    <Data property="Width">
+                      <Double>0.25</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+              </Object>
+            </Components>
+            <Data property="ResizingXAllowed">
+              <Boolean>true</Boolean>
+            </Data>
+            <Data property="ResizingYAllowed">
+              <Boolean>true</Boolean>
+            </Data>
+            <Data property="RotationAllowed">
+              <Boolean>true</Boolean>
+            </Data>
+            <Data property="SymbolRegistrationNumber">
+              <String>ND0324_0</String>
+            </Data>
+            <Data property="VariantNumber">
+              <Integer>0</Integer>
+            </Data>
+          </Object>
+        </Components>
+        <Data property="MetaData/description">
+          <String>Thermowell</String>
+        </Data>
+        <Data property="MetaData/usage">
+          <String>DiscProfile.InformationModel.Thermowell</String>
+        </Data>
+      </Object>
+      <Object name="ND0325" type="Profile/Symbol">
+        <Components property="Variants">
+          <Object name="ND0325_0" type="Profile/SymbolVariant">
+            <Components property="LabelTemplates">
+              <Object type="Profile/LabelTemplate">
+                <Data property="Alignment">
+                  <DataReference data="Core/Diagram.TextAlignment.CenterCenter"/>
+                </Data>
+                <Data property="Color">
+                  <AggregatedDataValue type="Core/Diagram.Color">
+                    <Data property="B">
+                      <Integer>0</Integer>
+                    </Data>
+                    <Data property="G">
+                      <Integer>0</Integer>
+                    </Data>
+                    <Data property="R">
+                      <Integer>0</Integer>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="Font">
+                  <String>Arial</String>
+                </Data>
+                <Data property="Index">
+                  <String>A</String>
+                </Data>
+                <Data property="Position">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>0.0</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>0.0</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="Rotation">
+                  <Double>0.0</Double>
+                </Data>
+                <Data property="Size">
+                  <Double>3.3</Double>
+                </Data>
+                <Data property="Text">
+                  <String>&lt;PipeSlopeRatio&gt;</String>
+                </Data>
+              </Object>
+            </Components>
+            <Data property="MaxX">
+              <Double>0.0</Double>
+            </Data>
+            <Data property="MaxY">
+              <Double>0.0</Double>
+            </Data>
+            <Data property="MinX">
+              <Double>0.0</Double>
+            </Data>
+            <Data property="MinY">
+              <Double>0.0</Double>
+            </Data>
+            <Data property="MirroringAllowed">
+              <Boolean>true</Boolean>
+            </Data>
+            <Data property="Name">
+              <String>ND0325_0</String>
+            </Data>
+            <Data property="ResizingXAllowed">
+              <Boolean>true</Boolean>
+            </Data>
+            <Data property="ResizingYAllowed">
+              <Boolean>true</Boolean>
+            </Data>
+            <Data property="RotationAllowed">
+              <Boolean>true</Boolean>
+            </Data>
+            <Data property="SymbolRegistrationNumber">
+              <String>ND0325_0</String>
+            </Data>
+            <Data property="VariantNumber">
+              <Integer>0</Integer>
+            </Data>
+          </Object>
+        </Components>
+        <Data property="MetaData/description">
+          <String>PipeSlopeRatio</String>
+        </Data>
+        <Data property="MetaData/usage">
+          <String>Core.Diagram.Label</String>
+        </Data>
+      </Object>
+      <Object name="ND0328" type="Profile/Symbol">
+        <Components property="Variants">
+          <Object name="ND0328_0" type="Profile/SymbolVariant">
+            <Components property="LabelTemplates">
+              <Object type="Profile/LabelTemplate">
+                <Data property="Alignment">
+                  <DataReference data="Core/Diagram.TextAlignment.CenterCenter"/>
+                </Data>
+                <Data property="Color">
+                  <AggregatedDataValue type="Core/Diagram.Color">
+                    <Data property="B">
+                      <Integer>0</Integer>
+                    </Data>
+                    <Data property="G">
+                      <Integer>0</Integer>
+                    </Data>
+                    <Data property="R">
+                      <Integer>0</Integer>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="Font">
+                  <String>Arial</String>
+                </Data>
+                <Data property="Index">
+                  <String>A</String>
+                </Data>
+                <Data property="Position">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>0.0</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>0.0</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="Rotation">
+                  <Double>0.0</Double>
+                </Data>
+                <Data property="Size">
+                  <Double>3.3</Double>
+                </Data>
+                <Data property="Text">
+                  <String>&lt;ObjectDisplayName&gt;</String>
+                </Data>
+              </Object>
+            </Components>
+            <Data property="MaxX">
+              <Double>0.0</Double>
+            </Data>
+            <Data property="MaxY">
+              <Double>0.0</Double>
+            </Data>
+            <Data property="MinX">
+              <Double>0.0</Double>
+            </Data>
+            <Data property="MinY">
+              <Double>0.0</Double>
+            </Data>
+            <Data property="MirroringAllowed">
+              <Boolean>true</Boolean>
+            </Data>
+            <Data property="Name">
+              <String>ND0328_0</String>
+            </Data>
+            <Data property="ResizingXAllowed">
+              <Boolean>true</Boolean>
+            </Data>
+            <Data property="ResizingYAllowed">
+              <Boolean>true</Boolean>
+            </Data>
+            <Data property="RotationAllowed">
+              <Boolean>true</Boolean>
+            </Data>
+            <Data property="SymbolRegistrationNumber">
+              <String>ND0328_0</String>
+            </Data>
+            <Data property="VariantNumber">
+              <Integer>0</Integer>
+            </Data>
+          </Object>
+        </Components>
+        <Data property="MetaData/description">
+          <String>ObjectDisplayName</String>
+        </Data>
+        <Data property="MetaData/usage">
+          <String>Core.Diagram.Label</String>
+        </Data>
+      </Object>
+      <Object name="ND0329" type="Profile/Symbol">
+        <Components property="Variants">
+          <Object name="ND0329_0" type="Profile/SymbolVariant">
+            <Components property="LabelTemplates">
+              <Object type="Profile/LabelTemplate">
+                <Data property="Alignment">
+                  <DataReference data="Core/Diagram.TextAlignment.CenterCenter"/>
+                </Data>
+                <Data property="Color">
+                  <AggregatedDataValue type="Core/Diagram.Color">
+                    <Data property="B">
+                      <Integer>0</Integer>
+                    </Data>
+                    <Data property="G">
+                      <Integer>0</Integer>
+                    </Data>
+                    <Data property="R">
+                      <Integer>0</Integer>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="Font">
+                  <String>Arial</String>
+                </Data>
+                <Data property="Index">
+                  <String>A</String>
+                </Data>
+                <Data property="Position">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>0.0</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>0.0</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+                <Data property="Rotation">
+                  <Double>0.0</Double>
+                </Data>
+                <Data property="Size">
+                  <Double>3.3</Double>
+                </Data>
+                <Data property="Text">
+                  <String>&lt;RemovableSpoolRepresentation&gt;</String>
+                </Data>
+              </Object>
+            </Components>
+            <Data property="MaxX">
+              <Double>0.0</Double>
+            </Data>
+            <Data property="MaxY">
+              <Double>0.0</Double>
+            </Data>
+            <Data property="MinX">
+              <Double>0.0</Double>
+            </Data>
+            <Data property="MinY">
+              <Double>0.0</Double>
+            </Data>
+            <Data property="MirroringAllowed">
+              <Boolean>true</Boolean>
+            </Data>
+            <Data property="Name">
+              <String>ND0329_0</String>
+            </Data>
+            <Data property="ResizingXAllowed">
+              <Boolean>true</Boolean>
+            </Data>
+            <Data property="ResizingYAllowed">
+              <Boolean>true</Boolean>
+            </Data>
+            <Data property="RotationAllowed">
+              <Boolean>true</Boolean>
+            </Data>
+            <Data property="SymbolRegistrationNumber">
+              <String>ND0329_0</String>
+            </Data>
+            <Data property="VariantNumber">
+              <Integer>0</Integer>
+            </Data>
+          </Object>
+        </Components>
+        <Data property="MetaData/description">
+          <String>RemovableSpoolRepresentation</String>
+        </Data>
+        <Data property="MetaData/usage">
+          <String>Core.Diagram.Label</String>
+        </Data>
+      </Object>
     </Components>
   </Object>
   <Object type="Profile/UsageConstraint">
@@ -200412,6 +201748,8 @@ Predefined instances of :sp:name:`TurbineTypeCode` are listed in Package :sp:ele
       <String>DiscProfile.InformationModel.EndOutArrow</String>
       <String>DiscProfile.InformationModel.ExpansionJoint</String>
       <String>DiscProfile.InformationModel.FinExchanger</String>
+      <String>DiscProfile.InformationModel.FirewaterMonitor</String>
+      <String>DiscProfile.InformationModel.FirewaterMonitorWithFoam</String>
       <String>DiscProfile.InformationModel.FlangeSpadeSpacer</String>
       <String>DiscProfile.InformationModel.FlexibleHoseFlanged</String>
       <String>DiscProfile.InformationModel.FloatValve</String>
@@ -200473,6 +201811,7 @@ Predefined instances of :sp:name:`TurbineTypeCode` are listed in Package :sp:ele
       <String>DiscProfile.InformationModel.PilotOperatedReliefValve</String>
       <String>DiscProfile.InformationModel.PinchValve</String>
       <String>DiscProfile.InformationModel.PipeCap</String>
+      <String>DiscProfile.InformationModel.PipeSlopeRatioBreak</String>
       <String>DiscProfile.InformationModel.PipeUnion</String>
       <String>DiscProfile.InformationModel.PipingClassBreak</String>
       <String>DiscProfile.InformationModel.Plug</String>
@@ -200728,6 +202067,7 @@ Predefined instances of :sp:name:`TurbineTypeCode` are listed in Package :sp:ele
       <String>DiscProfile.InformationModel.FilterExtension.ParticleDiameter</String>
       <String>DiscProfile.InformationModel.FilterExtension.TotalFilterArea</String>
       <String>DiscProfile.InformationModel.FilterExtension.UpperLimitPressureDrop</String>
+      <String>DiscProfile.InformationModel.FlangeExtension.NominalDiameterRepresentation</String>
       <String>DiscProfile.InformationModel.HeatExchangerExtension.DesignCaseHeatFlowRate</String>
       <String>DiscProfile.InformationModel.HeatExchangerExtension.InsulationMaterial</String>
       <String>DiscProfile.InformationModel.HeatExchangerExtension.InsulationThickness</String>
@@ -200787,11 +202127,12 @@ Predefined instances of :sp:name:`TurbineTypeCode` are listed in Package :sp:ele
       <String>DiscProfile.InformationModel.PipingComponentExtension.Sequence</String>
       <String>DiscProfile.InformationModel.PipingComponentExtension.SpecialItemNumber</String>
       <String>DiscProfile.InformationModel.PipingComponentExtension.TagType</String>
+      <String>DiscProfile.InformationModel.PipingNetworkSegmentExtension.AreaCodeRepresentation</String>
       <String>DiscProfile.InformationModel.PipingNetworkSegmentExtension.IsHeatTracingSafetyCritical</String>
       <String>DiscProfile.InformationModel.PipingNetworkSegmentExtension.LineId</String>
       <String>DiscProfile.InformationModel.PipingNetworkSegmentExtension.LowerLimitEndToEndLength</String>
       <String>DiscProfile.InformationModel.PipingNetworkSegmentExtension.PipeSlopeRatio</String>
-      <String>DiscProfile.InformationModel.PipingNetworkSegmentExtension.PlantArea</String>
+      <String>DiscProfile.InformationModel.PipingNetworkSegmentExtension.RemovableSpoolRepresentation</String>
       <String>DiscProfile.InformationModel.PipingNetworkSegmentExtension.ScopeIdentification</String>
       <String>DiscProfile.InformationModel.PipingNetworkSegmentExtension.SegmentLineTypeRepresentation</String>
       <String>DiscProfile.InformationModel.PipingNetworkSystemExtension.IsHeatTracingSafetyCritical</String>
@@ -200956,6 +202297,6 @@ Predefined instances of :sp:name:`TurbineTypeCode` are listed in Package :sp:ele
     </Data>
   </Object>
   <Data property="MetaData/version">
-    <String>0.6.7</String>
+    <String>0.6.8</String>
   </Data>
 </Model>

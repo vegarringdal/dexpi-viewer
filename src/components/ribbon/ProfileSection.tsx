@@ -34,8 +34,7 @@ function versionTooltip(version: string): string {
  * version is what that mode resolved the open document to. The ribbon packs
  * by size, so the two mediums (Auto, Custom) share the first column and the
  * version minis stack in the next. Only RIBBON_PROFILE_VERSIONS get a button;
- * a bundled version Auto resolves to without one (0.6.3) shows in the status
- * bar instead.
+ * an older bundled version Auto resolves to shows in the status bar instead.
  */
 export function ProfileSection(): JSX.Element {
   const { active, isPinned, autoLoad, declaredVersion } = profileState.use();

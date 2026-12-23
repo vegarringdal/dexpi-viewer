@@ -4,6 +4,50 @@ Newest first. Each heading is the date and the package.json version the
 work came *after*; the release that follows ships it. Format rules are in
 CLAUDE.md.
 
+- **2026.12.23** (>0.1.40):
+  - **DiscProfile 0.6.8 bundled as the latest release; 0.6.4 dropped from
+    the ribbon** — director's ask, after DISCDEXPI published 0.6.8 (pack
+    commit 7440006).
+    - New `public/profiles/DiscProfile-0.6.8.xml` (8.3 MB, byte-identical to
+      upstream). `RIBBON_PROFILE_VERSIONS` is 0.6.8 / 0.6.7 / 0.6.6 and
+      `LATEST_BUNDLED_PROFILE` 0.6.8 (Ctrl+Shift+L, symbols.md).
+    - All five catalogues stay in `BUNDLED_PROFILE_VERSIONS`, so with
+      auto-loading on, a drawing that imports 0.6.4 or 0.6.3 still gets its
+      own release. Without a button these two can no longer be pinned by
+      hand; the status bar names them when Auto loads them.
+    - What 0.6.8 changes: 6 symbols (firewater monitors ND0322 / ND0323,
+      thermowell ND0324, text labels ND0325 / ND0328 / ND0329) and 3 classes
+      added; ND0045 and ND0316 show other attributes; ND0135 is redrawn. The
+      segment's `PlantArea` reference is replaced by the text attribute
+      `AreaCodeRepresentation`. All data-driven, so no parsing or drawing code changed.
+      As before there is no alias: a 0.6.7 drawing viewed with 0.6.8 may
+      show ND0316 blank.
+    - META-003's advice now fits the release: it pointed at a ribbon button
+      even for releases without one (0.6.3 since 0.6.7 shipped, now 0.6.4
+      too). `describeProfileFix` (validation.ts) suggests the button,
+      auto-loading, or a custom profile for a release we don't bundle.
+    - `refrences/discdexpi-2026pack/` synced: 0.6.8 XML, zips and change
+      report, Transfer Requirements rev 6.4, a corrected sheet number in
+      DISC_EXAMPLE-17-14 and its new Proteus version (reference only).
+      `FinalReport_DEXPI.docx`, which upstream removed, is kept.
+    - Rev 6.4 also defines more piping line types and a `Processing` chamber
+      for equipment boxes. Pipes are drawn with the file's own stroke, so
+      only the chamber note went into OPEN_ITEMS.md.
+    - `generateDocScreenshots.mjs` clicked a 0.6.3 button that went away with
+      0.6.7; it now loads 0.6.3 through auto-loading.
+    - Verification: `discProfileOfficial.test.ts` pins 360 symbols / 407
+      variants / 258 with templates and the differences from 0.6.7;
+      `profileVersion.test.ts` checks that every bundled version has its
+      file; `profileClassValidation.test.ts` covers a class new in 0.6.8;
+      `validationRules.test.ts` covers the three META-003 suggestions. A
+      one-off run of the 16 DISC_EXAMPLE-17 sheets against 0.6.8 resolved
+      every profile symbol, with no findings beyond the expected ones and
+      the version mismatch.
+    - Known gaps (OPEN_ITEMS.md): `ribbon-file.png` and `status-bar.png` are
+      not retaken and the script fix is not run, because no browser could be
+      downloaded; ND0043's template still names an attribute the profile no
+      longer declares; no 0.6.8 sample drawing exists.
+
 - **2026.12.15** (>0.1.39):
   - **Symbol text stays readable when rotated or mirrored** — director's
     screenshot: the INSTR/PIPING break (ND0274, profile 0.6.7) drew its
