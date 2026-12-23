@@ -1,4 +1,5 @@
 import type { ExportImage } from "../exportImage.ts";
+import { transformText } from "./flattenScene.ts";
 import { baselineOffsetMm, layoutTextLines } from "./textLayout.ts";
 import type { RgbColor, SceneGraph, ScenePrimitive, Stroke, UseNode } from "./types.ts";
 
@@ -140,6 +141,11 @@ function emitPrimitive(prim: ScenePrimitive, widthDivisor: number): string {
   }
 }
 
+/**
+ * A placed symbol. Geometry nests under the placement's transform; text is
+ * emitted in sheet space between those groups (keeping draw order), since
+ * the transform would mirror or upend its glyphs.
+ */
 function emitUse(scene: SceneGraph, node: UseNode): string {
   const shape = scene.shapes.get(node.shapeId);
   if (!shape) {
@@ -150,8 +156,24 @@ function emitUse(scene: SceneGraph, node: UseNode): string {
   const sx = t.isMirrored ? -t.scaleX : t.scaleX;
   const divisor = Math.max(Math.abs(t.scaleX) || 1, Math.abs(t.scaleY) || 1);
   const transform = `translate(${num(t.position.x)},${num(t.position.y)}) rotate(${num(t.rotation)}) scale(${num(sx)},${num(t.scaleY)})`;
-  const body = shape.primitives.map((p) => emitPrimitive(p, divisor)).join("\n    ");
-  return `<g transform="${transform}">\n    ${body}\n  </g>`;
+  const parts: string[] = [];
+  let geometry: string[] = [];
+  const flushGeometry = (): void => {
+    if (geometry.length > 0) {
+      parts.push(`<g transform="${transform}">\n    ${geometry.join("\n    ")}\n  </g>`);
+      geometry = [];
+    }
+  };
+  for (const prim of shape.primitives) {
+    if (prim.kind === "text") {
+      flushGeometry();
+      parts.push(emitPrimitive(transformText(t, prim), 1));
+    } else {
+      geometry.push(emitPrimitive(prim, divisor));
+    }
+  }
+  flushGeometry();
+  return parts.join("\n  ");
 }
 
 // -----------------------------------------------------------------------------

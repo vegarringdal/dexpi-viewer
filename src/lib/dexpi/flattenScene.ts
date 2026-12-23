@@ -1,4 +1,12 @@
-import type { Point, SceneGraph, ScenePrimitive, UseTransform } from "./types.ts";
+import type {
+  Point,
+  SceneGraph,
+  ScenePrimitive,
+  TextAlignH,
+  TextAlignV,
+  TextPrim,
+  UseTransform,
+} from "./types.ts";
 
 // -----------------------------------------------------------------------------
 // Scene flattening
@@ -21,6 +29,58 @@ export function transformPoint(t: UseTransform, p: Point): Point {
     y: t.position.y + x * sin + y * cos,
   };
 }
+
+// -----------------------------------------------------------------------------
+// Text under a symbol placement
+// -----------------------------------------------------------------------------
+
+/** Absorbs float noise (269.9999…) around the cardinal angles. */
+const ANGLE_EPSILON_DEG = 1e-3;
+
+const OPPOSITE_H: Readonly<Record<TextAlignH, TextAlignH>> = {
+  Left: "Right",
+  Center: "Center",
+  Right: "Left",
+};
+
+const OPPOSITE_V: Readonly<Record<TextAlignV, TextAlignV>> = {
+  Top: "Bottom",
+  Center: "Center",
+  Bottom: "Top",
+};
+
+/**
+ * A symbol's text (artwork or LabelTemplate) placed in world space, per DISC
+ * Transfer Requirements Annex B: the anchor follows the symbol, the glyphs
+ * are never mirrored and always read left-to-right or bottom-to-top, and the
+ * alignment swaps so the text keeps growing away from the symbol.
+ *
+ * Mirroring and turning the text over each reverse the reading direction, so
+ * Left/Right swaps when exactly one applies; only turning over swaps
+ * Top/Bottom. Annex B's table omits the Left/Right swap at 90°/180°, which
+ * contradicts its own "grows away from the symbol" result; the result wins.
+ *
+ * Unevenly scaled placements size the text by the smaller factor, so it is
+ * never distorted and stays within the stretched artwork.
+ */
+export function transformText(t: UseTransform, prim: TextPrim): TextPrim {
+  const angle = t.rotation + (t.isMirrored ? -prim.rotation : prim.rotation);
+  const normalized = ((angle % 360) + 360) % 360;
+  const isTurnedOver = normalized >= 90 - ANGLE_EPSILON_DEG && normalized < 270 - ANGLE_EPSILON_DEG;
+  const isReadingReversed = t.isMirrored !== isTurnedOver;
+  return {
+    ...prim,
+    position: transformPoint(t, prim.position),
+    size: prim.size * Math.min(Math.abs(t.scaleX) || 1, Math.abs(t.scaleY) || 1),
+    rotation: isTurnedOver ? (normalized + 180) % 360 : normalized,
+    hAlign: isReadingReversed ? OPPOSITE_H[prim.hAlign] : prim.hAlign,
+    vAlign: isTurnedOver ? OPPOSITE_V[prim.vAlign] : prim.vAlign,
+  };
+}
+
+// -----------------------------------------------------------------------------
+// Primitives and scenes
+// -----------------------------------------------------------------------------
 
 /** One primitive through a use-transform into world space (non-scaling strokes). */
 export function transformPrimitive(t: UseTransform, prim: ScenePrimitive): ScenePrimitive {
@@ -62,12 +122,7 @@ export function transformPrimitive(t: UseTransform, prim: ScenePrimitive): Scene
         rotation: t.rotation + mirrorSign * prim.rotation,
       };
     case "text":
-      return {
-        ...prim,
-        position: transformPoint(t, prim.position),
-        size: prim.size * Math.max(sx, sy),
-        rotation: t.rotation + mirrorSign * prim.rotation,
-      };
+      return transformText(t, prim);
   }
 }
 

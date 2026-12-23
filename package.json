@@ -2,7 +2,7 @@
   "name": "dexpi-viewer",
   "private": true,
   "license": "AGPL-3.0-only",
-  "version": "0.1.39",
+  "version": "0.1.40",
   "type": "module",
   "scripts": {
     "dev": "vite --host",
@@ -39,8 +39,8 @@
     "marked": "18.1.1",
     "tailwindcss": "4.3.3",
     "typescript": "6.0.3",
-    "vite": "8.3.5",
-    "vitest": "5.0.5"
+    "vite": "8.4.5",
+    "vitest": "5.1.2"
   },
   "allowScripts": {
     "esbuild@0.28.2": true

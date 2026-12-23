@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import type { DiscProfile } from "./discProfile.ts";
 import { parseDiscProfile } from "./discProfile.ts";
 import { flattenScene } from "./flattenScene.ts";
+import { officialTexts } from "./officialSvg.testutil.ts";
 import { parseDexpiDocument } from "./parseDocument.ts";
 import type { DexpiDocument, TextPrim } from "./types.ts";
 
@@ -34,8 +35,6 @@ const SWEEP_TIMEOUT_MS = 60_000;
  *  the sheets draw elsewhere entirely. */
 const MIN_MATCHED = 1862;
 const MAX_MISSED = 12;
-
-type SvgText = Readonly<{ value: string; x: number; y: number }>;
 
 // The official profile is a 30 MB catalogue and each sheet is ~1 MB: parse
 // each exactly once for the whole file, or the suite spends its time
@@ -68,29 +67,6 @@ function officialSheet(name: string): DexpiDocument {
 
   documentCache.set(name, doc);
   return doc;
-}
-
-const SVG_TEXT = /<text[^>]*transform="translate\(([-\d.]+),([-\d.]+)\)[^"]*"[^>]*>([^<]*)<\/text>/g;
-
-function decodeXml(value: string): string {
-  return value
-    .replaceAll("&lt;", "<")
-    .replaceAll("&gt;", ">")
-    .replaceAll("&quot;", '"')
-    .replaceAll("&apos;", "'")
-    .replaceAll("&amp;", "&");
-}
-
-function officialTexts(svg: string): readonly SvgText[] {
-  const out: SvgText[] = [];
-  for (const match of svg.matchAll(SVG_TEXT)) {
-    out.push({
-      value: decodeXml(match[3] ?? "").trim(),
-      x: Number(match[1]),
-      y: Number(match[2]),
-    });
-  }
-  return out;
 }
 
 describe("label placement vs the official DISC_EXAMPLE-14 renderings", () => {
