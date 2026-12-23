@@ -115,12 +115,12 @@ dialog.zoom .zoom-close { position:fixed; top:.8rem; right:1rem; width:2.4rem; h
 <a href="conventions.html" class="active">Conventions beyond the spec</a>
 <a href="rules.html">Validation rule reference</a>
 <a href="metamodel.html">DEXPI 2.0 information model</a>
-<a href="symbols.html">DiscProfile 0.6.6 symbol catalogue</a>
+<a href="symbols.html">DiscProfile 0.6.7 symbol catalogue</a>
 <a href="../index.html" style="margin-top:1rem;color:var(--muted)">← Back to the app</a></nav>
 <main><h1 id="conventions-beyond-the-spec">Conventions beyond the spec</h1>
 <p>Several things every reader of DEXPI files must decide are <strong>not defined by any spec</strong>: neither the DEXPI 2.0 specification, the XML schema, nor the DISC profile says how to draw them. This page documents where this viewer follows <em>conventions recovered empirically</em> from the official DISC_EXAMPLE-14 renderings (15 sheets with authoritative SVGs), what the evidence was, and which known deltas remain. Everything here is a candidate for standardization upstream.</p>
 <h2 id="signal-line-styling">Signal-line styling</h2>
-<p>The XML gives <strong>every</strong> signal-family ConnectorLine the same authored stroke (<code>LongDash</code>, 248 lines across all 15 sheets), and DiscProfile (through 0.6.6) defines only the <code>SignalConveyingFunctionTypeRepresentation</code> <em>attribute</em> — no line graphics. The viewer styles the line by semantics and synthesizes repeated mark glyphs, following the DISC decoration table:</p>
+<p>The XML gives <strong>every</strong> signal-family ConnectorLine the same authored stroke (<code>LongDash</code>, 248 lines across all 15 sheets), and DiscProfile (through 0.6.7) defines only the <code>SignalConveyingFunctionTypeRepresentation</code> <em>attribute</em> — no line graphics. The viewer styles the line by semantics and synthesizes repeated mark glyphs, following the DISC decoration table:</p>
 <table>
 <thead>
 <tr>
@@ -186,12 +186,13 @@ dialog.zoom .zoom-close { position:fixed; top:.8rem; right:1rem; width:2.4rem; h
 </tr>
 </tbody></table>
 <p>Marks repeat every 6.5 mm starting 2.5 mm in (cadence measured from the official electrical samples), rotated to the local line direction; circles keep the observed 10 mm cadence starting 5 mm in. Glyphs are hand-drawn vectors (~2.5 mm tall) so SVG/PDF exports need no font.</p>
-<p><strong>Profile precedence:</strong> if a loaded DISC profile publishes <code>Profile/LineStroke</code> styling for signal types (none of the bundled releases, 0.6.3 to 0.6.6, publishes any), the profile&#39;s styling wins by default. Settings → Rendering → <em>Built-in signal-line styling</em> forces the table above instead — useful while profile styling is early-stage.</p>
+<p><strong>Profile precedence:</strong> if a loaded DISC profile publishes <code>Profile/LineStroke</code> styling for signal types (none of the bundled releases, 0.6.3 to 0.6.7, publishes any), the profile&#39;s styling wins by default. Settings → Rendering → <em>Built-in signal-line styling</em> forces the table above instead — useful while profile styling is early-stage.</p>
 <h2 id="profile-label-placement">Profile label placement</h2>
 <p>The profile defines label templates but not how a placement&#39;s rotation affects them. Recovered rules:</p>
 <ul>
 <li>A label&#39;s <strong>anchor follows the placement&#39;s rotation</strong>, exactly like the symbol&#39;s own artwork, so the text stays on the geometry it annotates. Official evidence: ND0049 (actuator badge, type code 10.5 units from the origin — further than its own circle&#39;s radius) placed at 270° draws its &quot;M&quot; <em>inside</em> the circle, at the rotated offset.</li>
 <li>A label&#39;s <strong>glyphs are normalized to the readable half-plane</strong>: 90→270 and 180→0; 0 and 270 stay. Upside-down and top-to-bottom text never appears in the official renderings — a vertical valve&#39;s tag renders <code>rotate(270)</code> whether the usage says 90 or 270, and a 180°-rotated symbol&#39;s text renders upright.</li>
+<li><strong>Alignment swaps with it</strong> (Transfer Requirements Annex B), so text keeps growing away from the symbol: Top↔Bottom when the text is turned over; Left↔Right when it is either turned over or mirrored, but not both. Letters are never mirrored. The same rule covers text inside symbol artwork, such as ND0274&#39;s INSTR/PIPING. Annex B&#39;s table leaves Left/Right unchanged at 90°/180°, which contradicts its own stated result; the viewer follows the result.</li>
 <li><strong>Exception — sheet-space families:</strong> PropertyBreak and OffPageConnector placements keep their text blocks entirely in sheet space, unrotated position <em>and</em> upright glyphs (the 270°-rotated breaks show their values horizontal at unrotated offsets; the 180°-rotated off-page connectors draw &quot;TO TEST P&amp;ID…&quot; at the unrotated offsets).</li>
 <li>Multi-line label values are ONE bottom-anchored block growing upward. Known delta: this viewer uses its global 1.4× line spacing; the official tool uses 1.0× for break labels (top line ~1.3 mm higher here).</li>
 <li>Per-line whitespace is trimmed — browsers collapse it when rendering the official SVGs, and real data pads lines (a BreakValue line carries 48 leading spaces in DISC_EXAMPLE-14-12); drawing the literal spaces shoved the line ~44 mm sideways.</li>
